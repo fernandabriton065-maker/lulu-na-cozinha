@@ -232,7 +232,7 @@ nav button.on{background:#829b83!important;color:#fff!important}
 <div id="splash" aria-hidden="true"><div><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#d4432c" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><h1>Lulu na Cozinha</h1><p>Receitas feitas com amor</p></div></div>
 <div class="app" id="app"></div>
 <nav id="navbar" hidden><div id="nav"></div></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror='this.onerror=function(){document.getElementById("app").textContent="Não consegui carregar o login. Confira sua internet e recarregue a página."};this.src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";'></script>
 <script>
 var SB_URL="https://yhgebrxznkkqthjedijz.supabase.co";
 var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
@@ -991,8 +991,16 @@ document.addEventListener("change",async function(e){
 (async function init(){
   try{if(sessionStorage.getItem("lulu_sp")){var sp=$("splash");if(sp)sp.remove()}else{sessionStorage.setItem("lulu_sp","1");setTimeout(function(){var sp=$("splash");if(sp)sp.remove()},2700)}}catch(e){var sp2=$("splash");if(sp2)sp2.remove()}
   if("serviceWorker"in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").catch(function(){})}
-  var r=await sb.auth.getSession();
-  if(r.data&&r.data.session){S.user=r.data.session.user;if(RECOV){S.v="newpw";draw()}else await start()}else{S.v="login";draw()}
+  try{
+    var r=await sb.auth.getSession();
+    if(r.data&&r.data.session){S.user=r.data.session.user;if(RECOV){S.v="newpw";draw()}else await start()}
+    else{S.v="login";draw()}
+  }catch(e){
+    S.err="Não consegui iniciar a conexão agora. Confira sua internet e toque em Atualizar o app.";
+    S.v="login";
+    draw();
+    console.error("Falha ao iniciar Lulu na Cozinha:",e);
+  }
 })();
 </script>
 </body>
