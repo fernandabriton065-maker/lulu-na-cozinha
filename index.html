@@ -344,7 +344,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
 var sb=null,SB_INIT_ERROR=null;try{if(typeof supabase==="undefined"||!supabase.createClient)throw new Error("A biblioteca de conexão não carregou.");sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){SB_INIT_ERROR=e}
 
-var VERSION="15 · 29/12";
+var VERSION="16 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -466,14 +466,14 @@ function lc(k){try{return JSON.parse(localStorage.getItem(k)||"{}")}catch(e){ret
 function lsave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function wimg(){return lc("lulu_img3")}
 function curSug(){
-  var c=ctx(),have={},recent=lc("lulu_sug_seen");
+  var c=ctx(),have={},recent=lc("lulu_sug_seen");if(!Array.isArray(recent))recent=[];
   S.rows.forEach(function(r){if(r.source_url)have[r.source_url]=1;if(r.title)have["title:"+r.title.toLowerCase()]=1});
   function rank(pool){return pool.map(function(x){var s=score({id:x.u,tags:x.t,category:x.c},c);if(x.m.indexOf(c.mood)>-1)s+=3;return {x:x,s:s}}).sort(function(a,b){return b.s-a.s})}
   var pool=SUGG.filter(function(x){return !have[x.u]&&!have["title:"+x.n.toLowerCase()]&&recent.indexOf(x.n)<0});
   if(pool.length<3){recent=[];lsave("lulu_sug_seen",recent);pool=SUGG.filter(function(x){return !have[x.u]&&!have["title:"+x.n.toLowerCase()]})}
   return rank(pool).slice(0,3)
 }
-function markSugSeen(name){var a=lc("lulu_sug_seen");if(a.indexOf(name)<0)a.push(name);lsave("lulu_sug_seen",a.slice(-12))}
+function markSugSeen(name){var a=lc("lulu_sug_seen");if(!Array.isArray(a))a=[];if(a.indexOf(name)<0)a.push(name);lsave("lulu_sug_seen",a.slice(-12))}
 function recOf(x){var d=RX[x.n];return {title:x.n,category:x.c,tags:x.t,prep_time:d.t,difficulty:d.d,servings:d.p,ingredients:d.i,steps:d.s}}
 function sugCard(p){
   var x=p.x,d=RX[x.n],i=SUGG.indexOf(x),u=wimg()[x.n];
