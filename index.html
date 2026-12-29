@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7eedf">
+<meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lulu na Cozinha">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icone-apple.png">
-<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="lulu-icon.svg">
 <title>Lulu na Cozinha</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -272,10 +272,43 @@ nav button{border-radius:15px!important;min-height:48px}
 h2{letter-spacing:-.035em}
 @media(max-width:430px){.app{width:calc(100% - 24px);padding-top:12px}.banner{min-height:160px}.quick-area,.fresh-area{padding:14px}.quick-grid{gap:7px}.quick-btn{padding:12px 6px}.quick-btn b{font-size:19px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.section-head .link{align-self:flex-start}}
 @media(prefers-reduced-motion:reduce){.quick-btn{transition:none}.quick-btn:hover{transform:none}}
+
+/* Refinamento visual 13 — marca, acessibilidade e microinterações */
+:root{--ink:#40373b;--mut:#82777d;--sage:#829b83;--rose:#b78396;--line:#eee5e8;--sh:0 12px 32px rgba(73,54,64,.07)}
+body{font-family:Inter,system-ui,sans-serif}
+.app{max-width:820px}
+.brand-mark{width:94px;height:94px;margin:0 auto 14px;padding:8px;border-radius:30px;background:linear-gradient(145deg,#fff,#fff5f7);border:1px solid #f0e5e9;box-shadow:0 12px 28px rgba(117,87,99,.10);animation:brandArrive .65s cubic-bezier(.2,.8,.2,1) both}
+.brand-mark svg{display:block;width:100%;height:100%}
+@keyframes brandArrive{from{opacity:0;transform:translateY(9px) scale(.92)}to{opacity:1;transform:none}}
+.login{padding-top:clamp(34px,9vh,82px)}
+.login .banner{min-height:0;text-align:center;padding:25px 22px!important}
+.login .banner h1{margin:0 0 7px}
+.login .banner .sub{margin:0}
+.login .f{box-shadow:0 4px 14px rgba(73,54,64,.035)}
+.login .f:focus,.f:focus,.search:focus-within{outline:3px solid rgba(183,131,150,.18);border-color:#c49aaa}
+.btn,.chip,.quick-btn,nav button,.item,.cat{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(130,155,131,.38);outline-offset:3px}
+.banner{position:relative}
+.banner .hi{font-weight:650}
+.banner h1{letter-spacing:-.045em}
+.item{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.item:hover{border-color:#e4d5dc;box-shadow:0 10px 25px rgba(73,54,64,.09)}
+.cat,.quick-btn,.chip,.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{filter:brightness(1.025);box-shadow:0 9px 22px rgba(111,137,117,.23)}
+nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+nav button:active,.chip:active{transform:scale(.96)}
+.fresh-area .section-head{margin-bottom:8px}
+.fresh-area .section-head h3{margin-bottom:4px}
+.fresh-list .item .th{background:#f5edf0;border-radius:14px}
+#splash img{filter:drop-shadow(0 8px 12px rgba(117,87,99,.12))}
+#splash p{color:#82777d;font-size:14px;letter-spacing:.02em}
+@media(min-width:760px){.app{max-width:900px}.login{max-width:460px}}
+@media(max-width:380px){.brand-mark{width:82px;height:82px;border-radius:26px}.login{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.brand-mark{animation:none}.item,.cat,.quick-btn,.chip,.btn,nav button{transition:none}}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#d4432c" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><h1>Lulu na Cozinha</h1><p>Receitas feitas com amor</p></div></div>
+<div id="splash" aria-hidden="true"><div><img src="lulu-icon.svg" width="104" height="104" alt=""><h1>Lulu na Cozinha</h1><p>Receitas feitas com amor</p></div></div>
 <div class="app" id="app"></div>
 <nav id="navbar" hidden><div id="nav"></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror='this.onerror=function(){document.getElementById("app").textContent="Não consegui carregar o login. Confira sua internet e recarregue a página."};this.src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";'></script>
@@ -285,7 +318,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash);
 var sb=supabase.createClient(SB_URL,SB_KEY);
 
-var VERSION="12 · 26/10";
+var VERSION="13 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -346,7 +379,7 @@ async function load(){
 
 /* ---------- telas ---------- */
 function login(){
-  return '<div class="login"><div class="banner"><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p></div>'+
+  return '<div class="login"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 96 96" role="img"><path d="M48 27c-5-13-17-15-21-5-4 9 5 16 15 19-13-4-25 2-22 13 3 10 15 10 25 2-9 10-7 23 4 24 11 0 14-12 10-24 7 12 20 15 26 6 5-9-3-18-16-20 14 0 23-10 17-19-6-8-18-5-25 5 5-13-1-25-12-24-10 1-13 13-7 23z" fill="#e8bdca" stroke="#c995a8" stroke-width="1.4"/><circle cx="48" cy="48" r="8" fill="#e4cf9c"/><path d="M48 57c0 13-8 22-18 27m18-16c8 0 15 4 19 10" fill="none" stroke="#829b83" stroke-width="3" stroke-linecap="round"/><path d="M31 78c-8-7-15-5-17 1 6 5 12 5 17-1zm35-2c7-8 14-8 18-2-5 7-11 8-18 2z" fill="#b8cdb8"/></svg></div><div class="banner"><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p></div>'+
   '<input class="f" id="em" type="email" autocomplete="username" placeholder="E-mail" inputmode="email" autocapitalize="none">'+
   '<input class="f" id="pw" type="password" autocomplete="current-password" placeholder="Senha">'+
   '<div class="err" id="lerr">'+esc(S.err)+'</div><button class="btn" data-act="login" id="lbtn">Entrar</button><p class="pvnote" style="text-align:center"><button class="link" data-act="forgot">Esqueci a senha</button> · <button class="link" data-act="hardrefresh">Atualizar o app</button><br>Versão '+VERSION+'</p></div>'}
