@@ -342,9 +342,9 @@ nav button:active,.chip:active{transform:scale(.96)}
 var SB_URL="https://yhgebrxznkkqthjedijz.supabase.co";
 var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
-var sb=supabase.createClient(SB_URL,SB_KEY);
+var sb=null,SB_INIT_ERROR=null;try{if(typeof supabase==="undefined"||!supabase.createClient)throw new Error("A biblioteca de conexão não carregou.");sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){SB_INIT_ERROR=e}
 
-var VERSION="14 · 29/12";
+var VERSION="15 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -411,7 +411,7 @@ function login(){
   return '<div class="login"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 96 96" role="img"><path d="M48 27c-5-13-17-15-21-5-4 9 5 16 15 19-13-4-25 2-22 13 3 10 15 10 25 2-9 10-7 23 4 24 11 0 14-12 10-24 7 12 20 15 26 6 5-9-3-18-16-20 14 0 23-10 17-19-6-8-18-5-25 5 5-13-1-25-12-24-10 1-13 13-7 23z" fill="#e8bdca" stroke="#c995a8" stroke-width="1.4"/><circle cx="48" cy="48" r="8" fill="#e4cf9c"/><path d="M48 57c0 13-8 22-18 27m18-16c8 0 15 4 19 10" fill="none" stroke="#829b83" stroke-width="3" stroke-linecap="round"/><path d="M31 78c-8-7-15-5-17 1 6 5 12 5 17-1zm35-2c7-8 14-8 18-2-5 7-11 8-18 2z" fill="#b8cdb8"/></svg></div><div class="banner"><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p></div>'+
   '<input class="f" id="em" type="email" autocomplete="username" placeholder="E-mail" inputmode="email" autocapitalize="none">'+
   '<input class="f" id="pw" type="password" autocomplete="current-password" placeholder="Senha">'+
-  '<div class="err" id="lerr">'+esc(S.err)+'</div><button class="btn" data-act="login" id="lbtn">Entrar</button><p class="pvnote" style="text-align:center"><button class="link" data-act="forgot">Esqueci a senha</button> · <button class="link" data-act="hardrefresh">Atualizar o app</button><br>Versão '+VERSION+'</p></div>'}
+  '<div class="err" id="lerr">'+esc(S.err)+'</div>'+(S.err?'<button class="btn alt" data-act="retryconnection" type="button">Tentar conexão novamente</button>':'')+'<button class="btn" data-act="login" id="lbtn">Entrar</button><p class="pvnote" style="text-align:center"><button class="link" data-act="forgot">Esqueci a senha</button> · <button class="link" data-act="hardrefresh">Atualizar o app</button><br>Versão '+VERSION+'</p></div>'}
 function item(r){return '<button class="item" data-open="'+r.id+'"><div class="th t'+(TN[r.category]||4)+'">'+thumb(r)+'</div><div><b>'+esc(r.title)+'</b><small>'+esc([r.prep_time,r.difficulty].filter(Boolean).join(" · "))+'</small></div><span class="hbtn" data-favid="'+r.id+'" role="button" aria-label="Favoritar">'+ic("heart",22,r.is_favorite)+'</span></button>'}
 function hash(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return Math.abs(h)}
 function mins(t){if(!t)return null;var h=/(\d+)\s*h/i.exec(t),m=/(\d+)\s*min/i.exec(t),v=(h?+h[1]*60:0)+(m?+m[1]:0);return v||null}
@@ -1094,10 +1094,16 @@ async function up(path,blob){var r=await sb.storage.from("recipe-photos").upload
 function nice(e){var m=(e&&e.message)||"";if(/Invalid login/i.test(m))return "E-mail ou senha incorretos.";if(/^fn_404/.test(m))return "A função lulu-ai não foi encontrada no Supabase. Ela precisa existir com esse nome exato.";if(/^fn_401/.test(m))return "O Supabase bloqueou a chamada (Verify JWT está ligado). Desligue e salve.";if(/rate limit|over_email/i.test(m))return "Muitos pedidos de e-mail. Espere um pouco e tente de novo.";if(/not authorized/i.test(m))return "O Supabase só envia e-mail para quem está na equipe do projeto (limite do plano grátis).";if(/sem_receita/.test(m))return "O vídeo não traz a receita escrita.";if(/yt_sem_chave/.test(m))return "Falta a chave do YouTube nos Secrets do Supabase.";if(/nao_receita/.test(m))return "Isso não parece ser uma receita.";if(/^ia_limite/.test(m))return "A IA atingiu o limite de hoje. Tente amanhã ou preencha à mão.";if(/^ia_sem_chave/.test(m))return "Falta a chave da IA nos Secrets do Supabase.";if(/^ia/.test(m))return "A IA não respondeu agora. Tente de novo em instantes.";if(/^auth/.test(m))return "A IA não reconheceu seu login. Saia e entre de novo.";if(/Failed to send/i.test(m))return "Não cheguei à função. Confira se ela está publicada como lulu-ai, com Verify JWT desligado.";if(/non-2xx|not found|404|401|Invalid JWT/i.test(m))return "A função respondeu com erro ("+m.slice(0,50)+").";if(/fetch|network/i.test(m))return "Sem conexão com a internet.";return "Algo deu errado. Tente de novo."}
 
 async function doLogin(){
-  var b=$("lbtn");b.disabled=true;b.textContent="Entrando…";
-  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
-  if(r.error){S.err=nice(r.error);draw();return}
-  S.err="";S.user=r.data.user;await start();
+  if(!sb){S.err="A conexão do aplicativo não foi inicializada. Tente novamente.";draw();return}
+  var b=$("lbtn");if(b){b.disabled=true;b.textContent="Entrando…"}
+  try{
+    var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+    if(r.error)throw r.error;
+    S.err="";S.user=r.data.user;await start();
+  }catch(e){
+    S.err=nice(e);
+    draw();
+  }
 }
 async function start(){resetH();await load();var meta=S.user.user_metadata||{};S.v=meta.lulu_onboarding_done?"home":"welcome";draw()}
 async function save(){
@@ -1153,6 +1159,7 @@ document.addEventListener("click",async function(e){
   if(d.act==="shareLink"){shareLink();return}
   if(d.act==="cadernoall"){S.onlyFav=false;S.v="caderno";draw();return}
   if(d.act==="cadernofav"){S.onlyFav=true;S.v="caderno";draw();return}
+  if(d.act==="retryconnection"){S.err="";draw();init();return}
   if(d.act==="forgot"){forgot();return}
   if(d.act==="setpw"){setPw();return}
   if(d.act==="hardrefresh"){hardRefresh();return}
@@ -1207,14 +1214,17 @@ document.addEventListener("change",async function(e){
   }
 });
 
-(async function init(){
+async function init(){
   try{if(sessionStorage.getItem("lulu_sp")){var sp=$("splash");if(sp)sp.remove()}else{sessionStorage.setItem("lulu_sp","1");setTimeout(function(){var sp=$("splash");if(sp)sp.remove()},2700)}}catch(e){var sp2=$("splash");if(sp2)sp2.remove()}
   if("serviceWorker"in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").catch(function(){})}
   try{
+    if(SB_INIT_ERROR)throw SB_INIT_ERROR;
     if(location.hash.indexOf("#receita=")===0){S.v="shared";draw();return}
     var params=new URLSearchParams(location.search),isRecoveryReturn=params.get("flow")==="recovery"&&params.has("code");
     // O Supabase JS v2 detecta e troca automaticamente o código PKCE durante getSession().
     var r=await sb.auth.getSession();
+    if(r&&r.error)throw r.error;
+    if(!r||!r.data)throw new Error("O Supabase não retornou os dados da sessão.");
     if(r.data&&r.data.session){
       S.user=r.data.session.user;
       if(isRecoveryReturn)RECOV=true;
@@ -1228,12 +1238,15 @@ document.addEventListener("change",async function(e){
       draw()
     }
   }catch(e){
-    S.err="Não consegui iniciar a conexão agora. Confira sua internet e toque em Atualizar o app.";
+    var detail=(e&&e.message)||String(e||"Erro desconhecido");
+    detail=detail.replace(/https?:\/\/\S+/g,"[endereço oculto]").replace(/[\r\n]+/g," ").replace(/\s+/g," ").slice(0,150);
+    S.err="Falha ao verificar a sessão ("+((e&&e.name)||"Erro")+"): "+detail+". Você pode tentar novamente ou entrar com seu e-mail e senha.";
     S.v="login";
     draw();
     console.error("Falha ao iniciar Lulu na Cozinha:",e);
   }
-})();
+}
+init();
 </script>
 </body>
 </html>
