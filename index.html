@@ -230,6 +230,48 @@ nav button.on{background:#829b83!important;color:#fff!important}
 /* Experiência prática: atalhos de tempo e descobertas */
 .quick-area,.fresh-area{margin:22px 0 26px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick-btn{border:1px solid #e8e1e4;background:linear-gradient(145deg,#fff,#f8f3f5);border-radius:18px;padding:15px 8px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 5px 16px rgba(80,60,70,.05)}.quick-btn b{display:block;font:600 20px Sora,system-ui,sans-serif}.quick-btn small{display:block;color:var(--mut);font-size:11px;margin-top:3px}.quick-btn:active{transform:scale(.97)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-head h3{margin:0 0 12px}.section-head .lbl{margin:0 0 4px}.section-head .link{white-space:nowrap;margin:0;font-size:13px}.fresh-list{display:grid;gap:8px}.fresh-list .item{margin:0;text-align:left}
 @media(min-width:760px){.quick-grid{max-width:520px}.fresh-list{grid-template-columns:1fr 1fr}}
+
+/* Redesign da experiência principal */
+:root{--bg:#fff;--card:#fff;--ink:#393238;--mut:#82777d;--line:#eee6e9;--sage:#7e9881;--rose:#b78396;--sh:0 12px 30px rgba(73,54,64,.075)}
+body{background:#fff!important}
+.app{width:min(100% - 30px,760px);margin:0 auto;padding:18px 0 112px}
+.banner{padding:clamp(25px,5vw,42px)!important;margin:8px 0 22px!important;border-radius:30px!important;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.banner .hi{font-size:14px;letter-spacing:.02em;color:var(--sage);font-weight:650}
+.banner h1{font-size:clamp(30px,6vw,43px)!important;line-height:1.08;letter-spacing:-.04em;margin:8px 0}
+.banner .sub{font-size:14px}
+.lbl{font-size:11px!important;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#9b828c!important;margin:26px 2px 11px!important}
+.search{min-height:54px;border-radius:17px!important;padding:0 16px!important;gap:12px}
+.search input{font-size:15px}
+.quick-area{padding:17px;border:1px solid #f0e8eb;border-radius:23px;background:linear-gradient(135deg,#fff 35%,#fff8fa);box-shadow:0 8px 24px rgba(90,64,77,.045)}
+.quick-area .lbl{margin:0 0 13px!important}
+.quick-btn{min-height:78px;border-radius:17px;border-color:#eee4e8;background:#fff;transition:transform .18s ease,box-shadow .18s ease}
+.quick-btn b{font-size:21px;color:#6e8873}
+.quick-btn small{font-size:11px}
+.quick-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(90,64,77,.09)}
+.fresh-area{padding:18px;border:1px solid #eee7e9;border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.fresh-area .section-head h3{font-size:21px;letter-spacing:-.025em}
+.fresh-area .section-head .link{padding:9px 11px;border-radius:12px;background:#f8eff2;text-decoration:none}
+.fresh-list{gap:10px}
+.fresh-list .item{border-radius:17px;padding:11px;background:#fff;border:1px solid #f0e9eb;min-height:76px}
+.item{border-radius:18px!important;padding:12px!important}
+.item b{font-size:14px}
+.item small{line-height:1.45}
+.grid{gap:11px!important}
+.cat{min-height:82px;padding:14px!important;border-radius:20px!important}
+.cat b{font-size:14px}
+.cat small{font-size:11px}
+.chips{gap:9px!important}
+.chip{border-radius:999px!important;padding:10px 14px!important}
+.sugh{border-radius:19px!important;padding:15px!important;margin-bottom:12px}
+.sugh b{font-size:15px}
+.list{gap:9px!important}
+nav{left:50%!important;transform:translateX(-50%);width:min(100% - 24px,680px)!important;bottom:max(10px,env(safe-area-inset-bottom))!important;border:1px solid #eee6e9!important;border-radius:23px!important;padding:8px!important}
+nav button{border-radius:15px!important;min-height:48px}
+.btn{min-height:48px;padding:13px 18px!important}
+.f{border-radius:15px!important;min-height:48px}
+h2{letter-spacing:-.035em}
+@media(max-width:430px){.app{width:calc(100% - 24px);padding-top:12px}.banner{min-height:160px}.quick-area,.fresh-area{padding:14px}.quick-grid{gap:7px}.quick-btn{padding:12px 6px}.quick-btn b{font-size:19px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.section-head .link{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.quick-btn{transition:none}.quick-btn:hover{transform:none}}
 </style>
 </head>
 <body>
