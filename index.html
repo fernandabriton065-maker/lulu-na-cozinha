@@ -638,14 +638,14 @@ function shop(){
   gs.map(function(g){return '<div class="shg"><b>'+esc(g.f)+'</b><button class="link" style="margin:0;font-size:13px" data-act="shopgrp" data-f="'+encodeURIComponent(g.f)+'">remover receita</button></div>'+g.items.map(function(o){var n=shopName(o.x.t);return '<button class="shopi'+(o.x.d?' done':'')+'" data-act="shoptog" data-i="'+o.i+'"><i>'+(o.x.d?'✓':'')+'</i><span>'+esc(n.n)+(n.q?'<br><small style="color:var(--mut)">'+esc(n.q)+'</small>':'')+'</span></button>'}).join('')}).join('')+
   (l.length?'<button class="btn alt" data-act="shopshare">Compartilhar ou copiar</button><button class="btn alt" data-act="shopclr">Limpar marcados</button><button class="btn del" data-act="shopall">Limpar tudo</button>':'')}
 function newpw(){return '<div class="login"><div class="banner"><h1>Nova senha</h1><p class="sub">Escolha uma senha nova</p></div><input class="f" id="np1" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 8 caracteres)"><input class="f" id="np2" type="password" autocomplete="new-password" placeholder="Repita a senha"><div class="err" id="nperr"></div><button class="btn" data-act="setpw">Salvar senha</button></div>'}
-async async function setPw(){
+async function setPw(){
   var a=$("np1").value,b=$("np2").value,e=$("nperr");
   if(a.length<8){e.textContent="Use pelo menos 8 caracteres.";return}
   if(a!==b){e.textContent="As senhas não são iguais.";return}
   var r=await sb.auth.updateUser({password:a});
   if(r.error){e.textContent=nice(r.error);return}
   RECOV=false;history.replaceState(null,"",location.pathname);toast("Senha alterada");await start()}
-async async function forgot(){
+async function forgot(){
   var em=(($("em")||{}).value||"").trim();
   if(!em){S.err="Digite seu e-mail e toque em “Esqueci a senha”.";draw();return}
   if(!navigator.onLine){toast("Conecte-se à internet para solicitar a recuperação.");return}
@@ -654,7 +654,7 @@ async async function forgot(){
   if(b){b.disabled=false;b.textContent="Esqueci a senha"}
   if(r.error){toast(nice(r.error));return}
   toast("Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Confira também o spam.")}
-async async function hardRefresh(){
+async function hardRefresh(){
   toast("Verificando atualizações…");
   try{
     if("serviceWorker"in navigator){
