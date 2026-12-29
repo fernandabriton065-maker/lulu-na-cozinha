@@ -163,6 +163,69 @@ h1{font-size:40px;font-weight:600}
 .shg{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}.shg b{font-family:Sora,sans-serif}
 @media (max-width:999px){nav button{font-size:10.5px}}
 .ckvz{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.ckvz button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;font:600 14px Inter,sans-serif;cursor:pointer;color:#1f1b1a}.ckvz button.on{background:#1f1b1a;color:#fff}
+
+/* ---------- identidade floral clean: atualização visual ---------- */
+:root{
+  --bg:#ffffff;--card:#ffffff;--ink:#3d3437;--mut:#82777b;
+  --line:#eee5e7;--sage:#78917d;--blue:#9b7187;--chip:#f8eff2;
+  --sh:0 9px 26px rgba(95,72,81,.075);
+}
+html{background:#fff}
+body{background:#fff!important;background-image:none!important;color:var(--ink)}
+body::before{inset:0;opacity:1;filter:none;background:
+ radial-gradient(ellipse at 8% 8%,rgba(249,225,232,.22),transparent 28%),
+ radial-gradient(ellipse at 94% 40%,rgba(224,237,224,.20),transparent 30%),
+ radial-gradient(ellipse at 15% 92%,rgba(246,234,216,.18),transparent 26%);
+ animation:none}
+.app{position:relative;isolation:isolate}
+.app::before,.app::after{
+ content:"";position:fixed;z-index:0;pointer-events:none;width:170px;height:210px;
+ background-repeat:no-repeat;background-size:contain;opacity:.48;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 220'%3E%3Cg fill='%23e9b8c5' fill-opacity='.43' stroke='%23d6a5b4' stroke-opacity='.38' stroke-width='1'%3E%3Cellipse cx='76' cy='54' rx='15' ry='29' transform='rotate(0 76 54)'/%3E%3Cellipse cx='76' cy='54' rx='15' ry='29' transform='rotate(60 76 54)'/%3E%3Cellipse cx='76' cy='54' rx='15' ry='29' transform='rotate(120 76 54)'/%3E%3C/g%3E%3Ccircle cx='76' cy='54' r='10' fill='%23e9d49b'/%3E%3Cpath d='M78 84 Q80 135 125 190 M90 133 Q48 120 35 151 M105 158 Q143 137 151 157' fill='none' stroke='%238da58e' stroke-width='4' stroke-linecap='round'/%3E%3Cellipse cx='48' cy='137' rx='11' ry='23' fill='%23b8cdb8' transform='rotate(-48 48 137)'/%3E%3Cellipse cx='136' cy='147' rx='11' ry='23' fill='%23b8cdb8' transform='rotate(48 136 147)'/%3E%3C/svg%3E");
+ animation:florSway 11s ease-in-out infinite alternate;
+}
+.app::before{top:8%;left:-48px}
+.app::after{right:-55px;top:48%;transform:scaleX(-1);animation-delay:-5s;opacity:.34}
+.app>*{position:relative;z-index:1}
+@keyframes florSway{0%{translate:0 0;rotate:-2deg}100%{translate:5px 9px;rotate:3deg}}
+.banner{
+ background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,249,250,.94))!important;
+ border:1px solid #f1e6e9!important;border-radius:28px;
+ box-shadow:0 12px 32px rgba(117,87,99,.07)!important;
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)
+}
+.banner::before{background:radial-gradient(circle,rgba(238,196,207,.32),transparent 70%)!important}
+.banner::after{background:radial-gradient(circle,rgba(196,218,197,.32),transparent 70%)!important}
+.banner h1{background:linear-gradient(100deg,#51434a,#a87689 65%,#829b83)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.search,.item,.sugh,.cat,.shopi{
+ background:rgba(255,255,255,.96);border:1px solid #f0e8ea;
+ box-shadow:0 7px 22px rgba(95,72,81,.055);backdrop-filter:none;-webkit-backdrop-filter:none
+}
+.cat{border-radius:22px}
+.cat.t1{background:linear-gradient(145deg,#fff8fa,#f9e9ee)}
+.cat.t2{background:linear-gradient(145deg,#fbfdf9,#eaf2e9)}
+.cat.t3{background:linear-gradient(145deg,#fbfdff,#eaf2f8)}
+.cat.t4{background:linear-gradient(145deg,#fffdf8,#f7f0e3)}
+.cat .ic,.th,.facts .ic{color:#829b83}
+.btn{background:linear-gradient(110deg,#819985,#6f8975);box-shadow:0 7px 18px rgba(111,137,117,.18);border-radius:15px}
+.btn.alt{background:#f8eff2;color:#705762;border:1px solid #f0e2e7;box-shadow:none}
+.btn.del{background:none;color:#b65b62;box-shadow:none}
+.link,.back{color:#9b7187}
+.chip{background:#fff;border-color:#eee3e7}
+.chip.on{background:#829b83;color:#fff}
+nav{background:rgba(255,255,255,.91)!important;border-color:#eee5e7!important;box-shadow:0 8px 28px rgba(95,72,81,.09)!important}
+nav button.on{background:#829b83!important;color:#fff!important}
+.login{max-width:440px;margin:0 auto;padding:clamp(48px,12vh,110px) 22px 70px}
+.login .banner{padding:34px 24px;margin-bottom:24px}
+.login .banner h1{font-size:clamp(30px,8vw,40px)}
+.login .f{border-radius:15px;border-color:#eee3e7;background:#fff;padding:15px 16px}
+.login .btn{margin-top:14px}
+#splash{background:linear-gradient(145deg,#fff 10%,#fff7f9 55%,#f4f8f2)!important;color:#51434a!important}
+#splash svg{stroke:#9b7187!important}
+@media(prefers-reduced-motion:reduce){
+ .app::before,.app::after{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -575,23 +638,32 @@ function shop(){
   gs.map(function(g){return '<div class="shg"><b>'+esc(g.f)+'</b><button class="link" style="margin:0;font-size:13px" data-act="shopgrp" data-f="'+encodeURIComponent(g.f)+'">remover receita</button></div>'+g.items.map(function(o){var n=shopName(o.x.t);return '<button class="shopi'+(o.x.d?' done':'')+'" data-act="shoptog" data-i="'+o.i+'"><i>'+(o.x.d?'✓':'')+'</i><span>'+esc(n.n)+(n.q?'<br><small style="color:var(--mut)">'+esc(n.q)+'</small>':'')+'</span></button>'}).join('')}).join('')+
   (l.length?'<button class="btn alt" data-act="shopshare">Compartilhar ou copiar</button><button class="btn alt" data-act="shopclr">Limpar marcados</button><button class="btn del" data-act="shopall">Limpar tudo</button>':'')}
 function newpw(){return '<div class="login"><div class="banner"><h1>Nova senha</h1><p class="sub">Escolha uma senha nova</p></div><input class="f" id="np1" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 8 caracteres)"><input class="f" id="np2" type="password" autocomplete="new-password" placeholder="Repita a senha"><div class="err" id="nperr"></div><button class="btn" data-act="setpw">Salvar senha</button></div>'}
-async function setPw(){
+async async function setPw(){
   var a=$("np1").value,b=$("np2").value,e=$("nperr");
   if(a.length<8){e.textContent="Use pelo menos 8 caracteres.";return}
   if(a!==b){e.textContent="As senhas não são iguais.";return}
   var r=await sb.auth.updateUser({password:a});
   if(r.error){e.textContent=nice(r.error);return}
   RECOV=false;history.replaceState(null,"",location.pathname);toast("Senha alterada");await start()}
-async function forgot(){
+async async function forgot(){
   var em=(($("em")||{}).value||"").trim();
   if(!em){S.err="Digite seu e-mail e toque em “Esqueci a senha”.";draw();return}
+  if(!navigator.onLine){toast("Conecte-se à internet para solicitar a recuperação.");return}
+  var b=document.querySelector('[data-act="forgot"]');if(b){b.disabled=true;b.textContent="Enviando…"}
   var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
-  S.err="";draw();if($("em"))$("em").value=em;
-  toast(r.error?nice(r.error):"Se o e-mail estiver cadastrado, enviamos um link para criar a senha nova.")}
-async function hardRefresh(){
-  toast("Atualizando…");
-  try{var rs=await navigator.serviceWorker.getRegistrations();for(var i=0;i<rs.length;i++)await rs[i].unregister();var ks=await caches.keys();for(var j=0;j<ks.length;j++)await caches.delete(ks[j])}catch(e){}
-  location.href=location.pathname+"?v="+Date.now()}
+  if(b){b.disabled=false;b.textContent="Esqueci a senha"}
+  if(r.error){toast(nice(r.error));return}
+  toast("Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Confira também o spam.")}
+async async function hardRefresh(){
+  toast("Verificando atualizações…");
+  try{
+    if("serviceWorker"in navigator){
+      var reg=await navigator.serviceWorker.getRegistration();
+      if(reg)await reg.update();
+    }
+  }catch(e){}
+  location.href=location.pathname+"?v="+Date.now();
+}
 function shareRec(){
   var r=byId(S.id);if(!r)return;
   var b=parseInt(r.servings,10)||0,f=b?curServ(r)/b:1,ing=f===1?(r.ingredients||[]):scaleIng(r.ingredients||[],f),por=b?curServ(r):r.servings;
