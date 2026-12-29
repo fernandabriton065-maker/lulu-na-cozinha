@@ -1233,15 +1233,14 @@ async function init(){
     }
   }catch(e){
     var detail=(e&&e.message)||String(e||"Erro desconhecido");
-    detail=detail.replace(/https?:\/\/\S+/g,"[endereço oculto]").replace(/[\\r\\n]+/g," ").replace(/\\s+/g," ").slice(0,150);
+    detail=detail.replace(/https?:\/\/\S+/g,"[endereço oculto]").replace(/[\r\n]+/g," ").replace(/\s+/g," ").slice(0,150);
     S.err="Falha ao verificar a sessão ("+((e&&e.name)||"Erro")+"): "+detail+". Você pode tentar novamente ou entrar com seu e-mail e senha.";
     S.v="login";
     draw();
     console.error("Falha ao iniciar Lulu na Cozinha:",e);
   }
 }
+init();
 </script>
 </body>
 </html>
-
-
