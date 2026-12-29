@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7eedf">
+<meta name="theme-color" content="#fff7f9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lulu na Cozinha">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icone-apple.png">
-<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="lulu-icon.svg">
 <title>Lulu na Cozinha</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -226,10 +226,101 @@ nav button.on{background:#829b83!important;color:#fff!important}
  .app::before,.app::after{animation:none!important}
 }
 
+
+/* Experiência prática: atalhos de tempo e descobertas */
+.quick-area,.fresh-area{margin:22px 0 26px}.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.quick-btn{border:1px solid #e8e1e4;background:linear-gradient(145deg,#fff,#f8f3f5);border-radius:18px;padding:15px 8px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 5px 16px rgba(80,60,70,.05)}.quick-btn b{display:block;font:600 20px Sora,system-ui,sans-serif}.quick-btn small{display:block;color:var(--mut);font-size:11px;margin-top:3px}.quick-btn:active{transform:scale(.97)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-head h3{margin:0 0 12px}.section-head .lbl{margin:0 0 4px}.section-head .link{white-space:nowrap;margin:0;font-size:13px}.fresh-list{display:grid;gap:8px}.fresh-list .item{margin:0;text-align:left}
+@media(min-width:760px){.quick-grid{max-width:520px}.fresh-list{grid-template-columns:1fr 1fr}}
+
+/* Redesign da experiência principal */
+:root{--bg:#fff;--card:#fff;--ink:#393238;--mut:#82777d;--line:#eee6e9;--sage:#7e9881;--rose:#b78396;--sh:0 12px 30px rgba(73,54,64,.075)}
+body{background:#fff!important}
+.app{width:min(100% - 30px,760px);margin:0 auto;padding:18px 0 112px}
+.banner{padding:clamp(25px,5vw,42px)!important;margin:8px 0 22px!important;border-radius:30px!important;min-height:180px;display:flex;flex-direction:column;justify-content:center}
+.banner .hi{font-size:14px;letter-spacing:.02em;color:var(--sage);font-weight:650}
+.banner h1{font-size:clamp(30px,6vw,43px)!important;line-height:1.08;letter-spacing:-.04em;margin:8px 0}
+.banner .sub{font-size:14px}
+.lbl{font-size:11px!important;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#9b828c!important;margin:26px 2px 11px!important}
+.search{min-height:54px;border-radius:17px!important;padding:0 16px!important;gap:12px}
+.search input{font-size:15px}
+.quick-area{padding:17px;border:1px solid #f0e8eb;border-radius:23px;background:linear-gradient(135deg,#fff 35%,#fff8fa);box-shadow:0 8px 24px rgba(90,64,77,.045)}
+.quick-area .lbl{margin:0 0 13px!important}
+.quick-btn{min-height:78px;border-radius:17px;border-color:#eee4e8;background:#fff;transition:transform .18s ease,box-shadow .18s ease}
+.quick-btn b{font-size:21px;color:#6e8873}
+.quick-btn small{font-size:11px}
+.quick-btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(90,64,77,.09)}
+.fresh-area{padding:18px;border:1px solid #eee7e9;border-radius:24px;background:#fff;box-shadow:var(--sh)}
+.fresh-area .section-head h3{font-size:21px;letter-spacing:-.025em}
+.fresh-area .section-head .link{padding:9px 11px;border-radius:12px;background:#f8eff2;text-decoration:none}
+.fresh-list{gap:10px}
+.fresh-list .item{border-radius:17px;padding:11px;background:#fff;border:1px solid #f0e9eb;min-height:76px}
+.item{border-radius:18px!important;padding:12px!important}
+.item b{font-size:14px}
+.item small{line-height:1.45}
+.grid{gap:11px!important}
+.cat{min-height:82px;padding:14px!important;border-radius:20px!important}
+.cat b{font-size:14px}
+.cat small{font-size:11px}
+.chips{gap:9px!important}
+.chip{border-radius:999px!important;padding:10px 14px!important}
+.sugh{border-radius:19px!important;padding:15px!important;margin-bottom:12px}
+.sugh b{font-size:15px}
+.list{gap:9px!important}
+nav{left:50%!important;transform:translateX(-50%);width:min(100% - 24px,680px)!important;bottom:max(10px,env(safe-area-inset-bottom))!important;border:1px solid #eee6e9!important;border-radius:23px!important;padding:8px!important}
+nav button{border-radius:15px!important;min-height:48px}
+.btn{min-height:48px;padding:13px 18px!important}
+.f{border-radius:15px!important;min-height:48px}
+h2{letter-spacing:-.035em}
+@media(max-width:430px){.app{width:calc(100% - 24px);padding-top:12px}.banner{min-height:160px}.quick-area,.fresh-area{padding:14px}.quick-grid{gap:7px}.quick-btn{padding:12px 6px}.quick-btn b{font-size:19px}.section-head{align-items:flex-start;flex-direction:column;gap:8px}.section-head .link{align-self:flex-start}}
+@media(prefers-reduced-motion:reduce){.quick-btn{transition:none}.quick-btn:hover{transform:none}}
+
+/* Refinamento visual 13 — marca, acessibilidade e microinterações */
+:root{--ink:#40373b;--mut:#82777d;--sage:#829b83;--rose:#b78396;--line:#eee5e8;--sh:0 12px 32px rgba(73,54,64,.07)}
+body{font-family:Inter,system-ui,sans-serif}
+.app{max-width:820px}
+.brand-mark{width:94px;height:94px;margin:0 auto 14px;padding:8px;border-radius:30px;background:linear-gradient(145deg,#fff,#fff5f7);border:1px solid #f0e5e9;box-shadow:0 12px 28px rgba(117,87,99,.10);animation:brandArrive .65s cubic-bezier(.2,.8,.2,1) both}
+.brand-mark svg{display:block;width:100%;height:100%}
+@keyframes brandArrive{from{opacity:0;transform:translateY(9px) scale(.92)}to{opacity:1;transform:none}}
+.login{padding-top:clamp(34px,9vh,82px)}
+.login .banner{min-height:0;text-align:center;padding:25px 22px!important}
+.login .banner h1{margin:0 0 7px}
+.login .banner .sub{margin:0}
+.login .f{box-shadow:0 4px 14px rgba(73,54,64,.035)}
+.login .f:focus,.f:focus,.search:focus-within{outline:3px solid rgba(183,131,150,.18);border-color:#c49aaa}
+.btn,.chip,.quick-btn,nav button,.item,.cat{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(130,155,131,.38);outline-offset:3px}
+.banner{position:relative}
+.banner .hi{font-weight:650}
+.banner h1{letter-spacing:-.045em}
+.item{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.item:hover{border-color:#e4d5dc;box-shadow:0 10px 25px rgba(73,54,64,.09)}
+.cat,.quick-btn,.chip,.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{filter:brightness(1.025);box-shadow:0 9px 22px rgba(111,137,117,.23)}
+nav button{transition:background .18s ease,color .18s ease,transform .18s ease}
+nav button:active,.chip:active{transform:scale(.96)}
+.fresh-area .section-head{margin-bottom:8px}
+.fresh-area .section-head h3{margin-bottom:4px}
+.fresh-list .item .th{background:#f5edf0;border-radius:14px}
+#splash img{filter:drop-shadow(0 8px 12px rgba(117,87,99,.12))}
+#splash p{color:#82777d;font-size:14px;letter-spacing:.02em}
+@media(min-width:760px){.app{max-width:900px}.login{max-width:460px}}
+@media(max-width:380px){.brand-mark{width:82px;height:82px;border-radius:26px}.login{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.brand-mark{animation:none}.item,.cat,.quick-btn,.chip,.btn,nav button{transition:none}}
+
+/* Onboarding, perfil e contato — versão 14 */
+.welcome{max-width:520px;margin:clamp(26px,8vh,72px) auto 30px;padding:24px 20px;text-align:center}
+.welcome .brand-mark{margin:0 auto 22px}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.welcome h2{font-size:clamp(27px,6vw,36px);line-height:1.14;margin:8px 0 12px}
+.welcome .sub{line-height:1.65;margin:0 auto 22px;max-width:390px}
+.welcome-tip{display:flex;flex-direction:column;gap:5px;text-align:left;padding:15px 16px;margin:10px 0;border:1px solid #eee5e8;border-radius:17px;background:#fffafb}
+.welcome-tip b{color:#758f79;font-size:14px}
+.welcome-tip span{color:var(--mut);font-size:13px;line-height:1.5}
+.welcome .btn{margin-top:16px;width:100%}
+#app>.welcome{min-height:calc(100dvh - 40px)}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#d4432c" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg><h1>Lulu na Cozinha</h1><p>Receitas feitas com amor</p></div></div>
+<div id="splash" aria-hidden="true"><div><img src="lulu-icon.svg" width="104" height="104" alt=""><h1>Lulu na Cozinha</h1><p>Receitas feitas com amor</p></div></div>
 <div class="app" id="app"></div>
 <nav id="navbar" hidden><div id="nav"></div></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" onerror='this.onerror=function(){document.getElementById("app").textContent="Não consegui carregar o login. Confira sua internet e recarregue a página."};this.src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";'></script>
@@ -239,7 +330,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash);
 var sb=supabase.createClient(SB_URL,SB_KEY);
 
-var VERSION="12 · 26/10";
+var VERSION="14 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -268,7 +359,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 var CATS=[["Doces","cake","Bolos, tortas, sobremesas",1],["Salgados","pie","Tortas, lanches, massas",2],["Almoços","fork","Pratos do dia a dia",3],["Minhas receitas","book","Criadas por você",4]];
 var TN={"Doces":1,"Salgados":2,"Almoços":3,"Minhas receitas":4};
 var TAGS=["Bolos","Carnes","Aves","Peixes e frutos do mar","Sopas","Massas","Bebidas","Saudável","Festa"];
-var S={user:null,rows:[],urls:{},v:"home",cat:null,tag:null,q:"",id:null,edit:null,offline:false,busy:false,err:""};
+var S={user:null,rows:[],urls:{},v:"home",cat:null,tag:null,q:"",id:null,edit:null,offline:false,busy:false,err:"",fresh:[],freshBusy:false,freshErr:""};
 var PH={cover:null,result:null};
 var $=function(i){return document.getElementById(i)};
 
@@ -300,7 +391,7 @@ async function load(){
 
 /* ---------- telas ---------- */
 function login(){
-  return '<div class="login"><div class="banner"><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p></div>'+
+  return '<div class="login"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 96 96" role="img"><path d="M48 27c-5-13-17-15-21-5-4 9 5 16 15 19-13-4-25 2-22 13 3 10 15 10 25 2-9 10-7 23 4 24 11 0 14-12 10-24 7 12 20 15 26 6 5-9-3-18-16-20 14 0 23-10 17-19-6-8-18-5-25 5 5-13-1-25-12-24-10 1-13 13-7 23z" fill="#e8bdca" stroke="#c995a8" stroke-width="1.4"/><circle cx="48" cy="48" r="8" fill="#e4cf9c"/><path d="M48 57c0 13-8 22-18 27m18-16c8 0 15 4 19 10" fill="none" stroke="#829b83" stroke-width="3" stroke-linecap="round"/><path d="M31 78c-8-7-15-5-17 1 6 5 12 5 17-1zm35-2c7-8 14-8 18-2-5 7-11 8-18 2z" fill="#b8cdb8"/></svg></div><div class="banner"><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p></div>'+
   '<input class="f" id="em" type="email" autocomplete="username" placeholder="E-mail" inputmode="email" autocapitalize="none">'+
   '<input class="f" id="pw" type="password" autocomplete="current-password" placeholder="Senha">'+
   '<div class="err" id="lerr">'+esc(S.err)+'</div><button class="btn" data-act="login" id="lbtn">Entrar</button><p class="pvnote" style="text-align:center"><button class="link" data-act="forgot">Esqueci a senha</button> · <button class="link" data-act="hardrefresh">Atualizar o app</button><br>Versão '+VERSION+'</p></div>'}
@@ -522,10 +613,17 @@ async function testAI(){
     var r=await ai({action:"ping",deep:true});
     el.innerHTML=["Função: funcionando (versão "+(r.fn||"antiga, falta atualizar")+")","Chave Gemini: "+(r.gemini_key?"cadastrada":"FALTA"),"IA respondeu: "+(r.gemini_ok?"sim":"não"+(r.gemini_erro?" ("+esc(r.gemini_erro)+")":"")),"Chave YouTube: "+(r.youtube_key?"cadastrada":"não cadastrada (sem vídeos)")].join("<br>")
   }catch(e){el.innerHTML="Falhou: "+esc(nice(e))+"<br><small>Detalhe técnico: "+esc(e.message||"")+"</small>"}}
+function sendFeedback(){
+  var kind=($("fb_type")||{}).value||"Sugestão",msg=(($("fb_msg")||{}).value||"").trim();
+  if(!msg){toast("Escreva sua mensagem antes de continuar.");return}
+  var body="Lulu na Cozinha · "+kind+"\\n\\n"+msg+"\\n\\nVersão "+VERSION;
+  if(navigator.share){navigator.share({title:"Lulu na Cozinha · "+kind,text:body}).catch(function(e){if(e&&e.name!=="AbortError"&&navigator.clipboard)navigator.clipboard.writeText(body).then(function(){toast("Mensagem copiada para compartilhar.")}).catch(function(){toast("Não consegui compartilhar agora.")})});return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(body).then(function(){toast("Mensagem copiada. Agora você pode enviar pelo canal que preferir.")}).catch(function(){toast("Não consegui copiar a mensagem.")})}
+  else{toast("Seu navegador não permite compartilhar por aqui.")}
+}
 function backup(){
-  var d=JSON.stringify({exportado:new Date().toISOString(),receitas:S.rows},null,2),a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([d],{type:"application/json"}));a.download="caderno-lulu-"+new Date().toISOString().slice(0,10)+".json";
-  document.body.appendChild(a);a.click();a.remove()}
+  var d=JSON.stringify({aplicativo:"Lulu na Cozinha",exportado:new Date().toISOString(),perfil:{nome:(S.user.user_metadata||{}).nome||"",apelido:(S.user.user_metadata||{}).apelido||""},receitas:S.rows},null,2),a=document.createElement("a"),url=URL.createObjectURL(new Blob([d],{type:"application/json"}));
+  a.href=url;a.download="meu-livro-lulu-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);toast("Exportação do livro iniciada. Guarde o arquivo em um lugar seguro.")}
 async function toWav(blob){
   var buf=await blob.arrayBuffer(),ac=new (window.AudioContext||window.webkitAudioContext)();
   var dec=await new Promise(function(ok,no){ac.decodeAudioData(buf,ok,no)});
@@ -543,24 +641,58 @@ async function wx(){
   if(S.wx&&Date.now()-S.wx.at<1800000)return;
   try{var r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&current=temperature_2m&timezone=auto"),j=await r.json();S.wx={t:j.current.temperature_2m,at:Date.now()}}catch(e){}
   var el=$("sug");if(el&&S.v==="home")el.innerHTML=sugHtml()}
+function freshHtml(){
+  var a=S.fresh||[];
+  if(S.freshBusy)return '<p class="sub">Procurando ideias diferentes para você…</p>';
+  if(S.freshErr)return '<p class="err">'+esc(S.freshErr)+'</p>';
+  if(!a.length)return '<p class="sub">Toque em “Buscar novidades” para descobrir receitas diferentes.</p>';
+  return '<div class="fresh-list">'+a.map(function(x,i){return '<button class="item" data-fresh="'+i+'"><div class="th t2">'+ic("dish",26)+'</div><div><b>'+esc(x.name)+'</b><small>'+esc((x.desc||"Uma ideia nova para experimentar")+(x.time?" · "+x.time:""))+'</small></div></button>'}).join('')+'</div>';
+}
+async function refreshFresh(){
+  if(!navigator.onLine){toast("Conecte-se à internet para buscar receitas novas.");return}
+  S.freshBusy=true;S.freshErr="";S.fresh=[];var el=$("fresh");if(el)el.innerHTML=freshHtml();
+  try{
+    var r=await ai({action:"ideas",ingredients:"Sugira 5 receitas novas, variadas e diferentes entre si para descobrir hoje. Não repita pratos muito comuns; misture opções doces e salgadas e considere ingredientes acessíveis no Brasil.",tipo:"variadas",tempo:"variado"});
+    S.fresh=(r.ideas||[]).filter(function(x){return x&&x.name}).slice(0,5);
+    if(!S.fresh.length)throw new Error("A IA não trouxe sugestões desta vez.");
+    S.freshBusy=false;var box=$("fresh");if(box)box.innerHTML=freshHtml();
+  }catch(e){S.freshBusy=false;S.freshErr=nice(e);var box2=$("fresh");if(box2)box2.innerHTML=freshHtml()}
+}
+function quickFilter(n){
+  S.quick=+n;S.cat=null;S.tag=null;S.q="";S.v="list";draw();
+}
 function home(){
   var um=S.user.user_metadata||{},nk=um.apelido,n=S.rows.length;
   return (S.offline?'<div class="off">Sem internet: mostrando as receitas salvas no aparelho.</div>':'')+
   '<div class="banner"><p class="hi">'+greet()+(nk?', '+esc(nk):'')+'</p><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p>'+(nk?'':'<button class="link" data-go="me" style="margin:12px 0 0">Como devemos te chamar? Toque aqui</button>')+(um.city?'':'<br><button class="link" data-go="me" style="margin:6px 0 0">Onde você está? Escolha sua cidade</button>')+'</div>'+
   locCard()+'<div class="search">'+ic("search",20)+'<input id="q" placeholder="Buscar uma receita" value="'+esc(S.q)+'"></div>'+
-  '<p class="lbl">Para hoje</p><div id="sug">'+sugHtml()+'</div>'+
+  '<section class="quick-area"><p class="lbl">Quanto tempo você tem?</p><div class="quick-grid"><button class="quick-btn" data-quick="5"><b>5 min</b><small>bem rapidinho</small></button><button class="quick-btn" data-quick="15"><b>15 min</b><small>sem complicação</small></button><button class="quick-btn" data-quick="30"><b>30 min</b><small>para caprichar</small></button></div></section>'+
+  '<section class="fresh-area"><div class="section-head"><div><p class="lbl">Descobertas</p><h3>Receitas novinhas</h3></div><button class="link" data-act="refreshfresh">↻ Buscar novidades</button></div><div id="fresh">'+freshHtml()+'</div></section>'+
+  '<p class="lbl">Sugestões para hoje</p><div id="sug">'+sugHtml()+'</div>'+
   '<p class="lbl">Seu caderno</p><div class="grid">'+CATS.map(function(c){var k=S.rows.filter(function(r){return inCat(r,c[0])}).length;return '<button class="cat t'+c[3]+'" data-cat="'+c[0]+'">'+ic(c[1],34)+'<div><b>'+c[0]+'</b><small>'+(k?k+(k===1?" receita":" receitas"):c[2])+'</small></div></button>'}).join('')+'</div>'+
   '<p class="lbl">Explorar</p><div class="chips"><button class="chip" data-go="shop">'+ic("cart",18)+' Lista de compras'+shopCnt()+'</button><button class="chip" data-go="plan">Cardápio da semana</button>'+TAGS.map(function(t){return '<button class="chip" data-tag="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div>'+
   (n?'':'<div class="box" data-go="add" style="margin-top:20px">Seu caderno está vazio. Toque aqui para criar a primeira receita.</div>')}
+function welcome(){
+  return '<div class="welcome"><div class="brand-mark" aria-hidden="true"><img src="lulu-icon.svg" alt=""></div><p class="lbl">Que bom ter você aqui</p><h2>Seu cantinho de receitas começa agora.</h2><p class="sub">Guarde receitas que ama, toque no coração para favoritar e organize suas descobertas no seu caderno.</p><div class="welcome-tip"><b>♡ Favoritar</b><span>Toque no coração de uma receita para encontrá-la depois em Favoritas.</span></div><div class="welcome-tip"><b>✿ Salvar receitas</b><span>Adicione suas próprias receitas ou transforme uma ideia da IA em parte do seu caderno.</span></div><button class="btn" data-act="welcomeprofile">Personalizar meu perfil</button></div>';
+}
+function feedback(){
+  return '<button class="back" data-go="me">'+ic("back",18)+'Perfil</button><h2>Fale com a gente</h2><p class="sub">Sua ideia pode deixar o Lulu ainda melhor. Conte uma sugestão ou um problema que encontrou.</p><label class="fl" for="fb_type">O que você quer enviar?</label><select class="f" id="fb_type"><option value="Sugestão">Tenho uma sugestão</option><option value="Problema">Encontrei um problema</option></select><label class="fl" for="fb_msg">Sua mensagem</label><textarea class="f" id="fb_msg" rows="6" placeholder="Escreva aqui…"></textarea><div class="pvnote">Ao continuar, você poderá compartilhar a mensagem pelo aplicativo de sua preferência. Não enviamos seus dados automaticamente.</div><button class="btn" data-act="sendfeedback">Compartilhar mensagem</button>';
+}
 function me(){
   var m=S.user.user_metadata||{};
-  return '<h2>Perfil</h2><p class="sub">Como você quer ser chamada e onde você está.</p>'+
-  '<label class="fl" for="m_nick">Nome ou apelido</label><input class="f" id="m_nick" value="'+esc(m.apelido||"")+'" placeholder="Como devemos te chamar?">'+
-  '<label class="fl" for="m_city">Cidade (para sugerir receitas pelo clima)</label><input class="f" id="m_city" value="'+esc(m.city||"São Caetano do Sul")+'" autocomplete="off" placeholder="Comece a digitar a cidade"><div id="m_sug"></div>'+
-  '<p style="color:var(--mut);font-size:14px">O app não usa o GPS e não pede permissão de localização. Ele usa só a cidade escrita aqui.</p>'+
-  '<div class="err" id="merr"></div><button class="btn" data-act="saveme" id="mbtn">Salvar</button>'+(devOn()?'<h3>Ferramentas</h3><button class="btn alt" data-act="testai">Testar a IA</button><div id="mtest" class="pvnote">'+lastErr()+'</div>':'')+'<button class="btn alt" data-act="hardrefresh">Atualizar o app</button><button class="btn alt" data-act="logout">Sair da conta</button><p class="pvnote" style="text-align:center" data-act="vtap">Versão '+VERSION+'</p>'}
+  return '<h2>Meu perfil</h2><p class="sub">Personalize seu cantinho no Lulu na Cozinha.</p>'+
+  '<label class="fl" for="m_name">Seu nome</label><input class="f" id="m_name" value="'+esc(m.nome||"")+'" placeholder="Seu nome">'+
+  '<label class="fl" for="m_nick">Como gostaria de ser chamada?</label><input class="f" id="m_nick" value="'+esc(m.apelido||"")+'" placeholder="Seu nome de exibição">'+
+  '<label class="fl" for="m_city">Cidade (para personalizar o clima)</label><input class="f" id="m_city" value="'+esc(m.city||"")+'" autocomplete="off" placeholder="Comece a digitar sua cidade"><div id="m_sug"></div>'+
+  '<p style="color:var(--mut);font-size:14px">Usamos somente a cidade escolhida para consultar o clima. Não precisamos do seu endereço completo.</p>'+
+  '<div class="err" id="merr"></div><button class="btn" data-act="saveme" id="mbtn">Salvar perfil</button>'+
+  '<h3>Seu caderno</h3><button class="btn alt" data-act="backup">Exportar meu livro de receitas</button><p class="pvnote">O arquivo inclui os dados das receitas, mas não baixa as fotos armazenadas na nuvem.</p><button class="btn alt" data-go="feedback">Enviar sugestão ou relatar problema</button>'+
+  (devOn()?'<h3>Ferramentas</h3><button class="btn alt" data-act="testai">Testar a IA</button><div id="mtest" class="pvnote">'+lastErr()+'</div>':'')+
+  '<button class="btn alt" data-act="hardrefresh">Atualizar o app</button><button class="btn alt" data-act="logout">Sair da conta</button><p class="pvnote" style="text-align:center" data-act="vtap">Versão '+VERSION+'</p>';
+}
 async function saveMe(){
-  var b=$("mbtn"),nick=$("m_nick").value.trim(),city=$("m_city").value.trim(),old=S.user.user_metadata||{},meta={apelido:nick,city:city,lat:old.lat,lon:old.lon};
+  var b=$("mbtn"),name=$("m_name").value.trim(),nick=$("m_nick").value.trim(),city=$("m_city").value.trim(),old=S.user.user_metadata||{},meta={nome:name,apelido:nick,city:city,lat:old.lat,lon:old.lon,lulu_onboarding_done:true};
+  if(!name||!nick||!city){$("merr").textContent="Preencha seu nome, como gostaria de ser chamada e sua cidade.";return}
   b.disabled=true;b.textContent="Salvando…";
   try{
     if(S.pick&&S.pick.name===city){meta.lat=S.pick.lat;meta.lon=S.pick.lon;meta.city=S.pick.name}else if(city&&(city!==old.city||!old.lat)){
@@ -572,10 +704,11 @@ async function saveMe(){
   }catch(e){b.disabled=false;b.textContent="Salvar";$("merr").textContent=nice(e)}}
 function list(){
   var l=S.rows.filter(function(r){return S.cat?inCat(r,S.cat):S.tag?(r.tags||[]).indexOf(S.tag)>-1:true});
+  if(S.quick){l=l.filter(function(r){var m=mins(r.prep_time);return m!==null&&m<=S.quick});}
   var q=S.q.trim().toLowerCase();
-  if(q)l=S.rows.filter(function(r){return (r.title+" "+(r.tags||[]).join(" ")+" "+(r.ingredients||[]).join(" ")).toLowerCase().indexOf(q)>-1});
-  return '<button class="back" data-go="home">'+ic("back",18)+'Início</button><h2>'+esc(q?"Resultados":(S.cat||S.tag))+'</h2><p class="sub">'+l.length+(l.length===1?" receita":" receitas")+'</p>'+
-  (l.length?'<div class="list">'+l.map(item).join('')+'</div>':'<div class="box" data-go="add">Nenhuma receita aqui ainda. Toque para criar.</div>')}
+  if(q)l=l.filter(function(r){return (r.title+" "+(r.tags||[]).join(" ")+" "+(r.ingredients||[]).join(" ")).toLowerCase().indexOf(q)>-1});
+  return '<button class="back" data-go="home">'+ic("back",18)+'Início</button><h2>'+esc(S.quick?"Até "+S.quick+" minutos":(q?"Resultados":(S.cat||S.tag)))+'</h2><p class="sub">'+l.length+(l.length===1?" receita":" receitas")+'</p>'+
+  (l.length?'<div class="list">'+l.map(item).join('')+'</div>':(S.quick||q||S.cat||S.tag?'<div class="box">Não encontramos receitas com esse filtro. Experimente outro tempo ou termo de busca.</div>':'<div class="box" data-go="add">Seu caderno ainda está vazio. Toque para criar sua primeira receita.</div>'))}
 function favs(){
   var l=S.rows.filter(function(r){return r.is_favorite});
   return '<h2>Favoritas</h2><p class="sub">'+l.length+(l.length===1?" receita":" receitas")+'</p>'+
@@ -868,9 +1001,9 @@ function nav(){
   var n=[["home","home","Início"],["busca","search","Buscar"],["favs","heart","Favoritas"],["add","plus","Nova"],["shop","cart","Lista"],["me","user","Perfil"]],cur=S.v==="pv"?(S.pvBack||"home"):S.v;
   $("nav").innerHTML=n.map(function(x){var on=(cur===x[0]||(x[0]==="home"&&(cur==="list"||cur==="recipe"))||(x[0]==="add"&&cur==="form")||(x[0]==="shop"&&cur==="plan"));return '<button class="'+(on?'on':'')+'" data-go="'+x[0]+'">'+ic(x[1],24)+x[2]+'</button>'}).join('')}
 function draw(){
-  var f={login:login,home:home,list:list,recipe:recipe,form:form,favs:favs,me:me,pv:pv,busca:busca,shop:shop,newpw:newpw,plan:plan};
+  var f={login:login,welcome:welcome,feedback:feedback,home:home,list:list,recipe:recipe,form:form,favs:favs,me:me,pv:pv,busca:busca,shop:shop,newpw:newpw,plan:plan};
   var a=$("app");a.innerHTML=f[S.v]();a.classList.remove("turn");void a.offsetWidth;a.classList.add("turn");
-  var nl=(S.v==="login"||S.v==="newpw");$("navbar").hidden=nl;document.body.classList.toggle("nn",nl);if(!nl)nav();if(S.v==="home"){wx();loadSugImgs()}
+  var nl=(S.v==="login"||S.v==="newpw"||S.v==="welcome");$("navbar").hidden=nl;document.body.classList.toggle("nn",nl);if(!nl)nav();if(S.v==="home"){wx();loadSugImgs()}
   window.scrollTo(0,0);bindExtra();trackH();
   var q=$("q");if(q){q.addEventListener("input",function(){S.q=q.value});q.addEventListener("keydown",function(e){if(e.key==="Enter"&&S.q.trim()){S.cat=null;S.tag=null;S.v="list";draw()}})}
 }
@@ -891,7 +1024,7 @@ async function doLogin(){
   if(r.error){S.err=nice(r.error);draw();return}
   S.err="";S.user=r.data.user;await start();
 }
-async function start(){resetH();await load();var ask=false;try{ask=!((S.user.user_metadata||{}).city)&&!localStorage.getItem("lulu_asked");if(ask)localStorage.setItem("lulu_asked","1")}catch(e){}S.v=ask?"me":"home";draw()}
+async function start(){resetH();await load();var meta=S.user.user_metadata||{};S.v=meta.lulu_onboarding_done?"home":"welcome";draw()}
 async function save(){
   var t=$("f_title").value.trim();if(!t){$("ferr").textContent="Dê um nome para a receita.";return}
   if(S.offline||!navigator.onLine){$("ferr").textContent="Sem internet. Conecte-se para salvar.";return}
@@ -926,6 +1059,9 @@ document.addEventListener("click",async function(e){
   var b=e.target.closest("[data-go],[data-cat],[data-tag],[data-open],[data-act],[data-addtag],[data-idea],[data-favid],[data-pick],[data-lpick]");if(!b)return;
   var d=b.dataset;
   if(d.addtag){var i=$("f_tags"),cur=tagsOf(i.value);if(cur.indexOf(d.addtag)<0)cur.push(d.addtag);i.value=cur.join(", ");return}
+  if(b.dataset.quick){quickFilter(b.dataset.quick);return}
+  if(d.act==="refreshfresh"){refreshFresh();return}
+  if(b.dataset.fresh!==undefined){var fx=(S.fresh||[])[+b.dataset.fresh];if(fx)recByName(fx.name);return}
   if(d.act==="sugopen"){openSug(+d.i);return}
   if(d.act==="sugadd"){addSug(+d.i);return}
   if(d.act==="srai"){srAI();return}
@@ -965,6 +1101,8 @@ document.addEventListener("click",async function(e){
   if(d.lpick!==undefined){var gx=(S.geo||[])[+d.lpick];if(gx){lsave("lulu_loc",{date:todayStr(),name:gx.name,lat:gx.latitude,lon:gx.longitude});S.wx=null;toast("Local de hoje: "+gx.name);draw()}return}
   if(d.act==="locstay"){var um2=S.user.user_metadata||{};lsave("lulu_loc",{date:todayStr(),name:um2.city||"",lat:um2.lat,lon:um2.lon});S.wx=null;draw();return}
   if(d.act==="saveme"){saveMe();return}
+  if(d.act==="welcomeprofile"){S.v="me";draw();return}
+  if(d.act==="sendfeedback"){sendFeedback();return}
   if(d.act==="login"){doLogin();return}
   if(d.act==="logout"){await sb.auth.signOut();S.user=null;S.rows=[];resetH();S.v="login";draw();return}
   if(d.act==="fav"){toggleFav();return}
@@ -975,10 +1113,12 @@ document.addEventListener("click",async function(e){
   if(d.cat){S.cat=d.cat;S.tag=null;S.q="";S.v="list"}
   else if(d.tag){S.tag=d.tag;S.cat=null;S.q="";S.v="list"}
   else if(d.open){S.id=d.open;S.v="recipe"}
-  else if(d.go){S.v=d.go;if(S.v==="home"){S.cat=null;S.tag=null;S.q=""}if(S.v==="add"){S.edit=null;S.miss=null;PH.cover=null;S.v="form"}}
+  else if(d.go){S.v=d.go;if(S.v==="home"){S.cat=null;S.tag=null;S.q="";S.quick=null}if(S.v==="add"){S.edit=null;S.miss=null;PH.cover=null;S.v="form"}}
   draw();
 });
 document.addEventListener("keydown",function(e){if(e.key==="Enter"&&S.v==="login"&&(e.target.id==="pw"||e.target.id==="em"))doLogin()});
+window.addEventListener("offline",function(){S.offline=true;if(S.user){draw();toast("Você está sem internet. Algumas funções ficarão indisponíveis.")}});
+window.addEventListener("online",function(){S.offline=false;if(S.user){load().then(function(){draw();toast("Conexão restabelecida.")})}});
 document.addEventListener("change",async function(e){
   var t=e.target;
   if(t.id==="f_cover"&&t.files[0]){try{PH.cover=await shrink(t.files[0],1280);var p=$("prev_cover");p.src=URL.createObjectURL(PH.cover);p.style.display="block"}catch(x){toast("Não consegui ler essa foto.")}}
