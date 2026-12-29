@@ -854,7 +854,7 @@ async function hardRefresh(){
 }
 function recipeText(r){
   var b=parseInt(r.servings,10)||0,f=b?curServ(r)/b:1,ing=f===1?(r.ingredients||[]):scaleIng(r.ingredients||[],f),por=b?curServ(r):r.servings;
-  return r.title+"\\n"+[r.prep_time&&"Tempo: "+r.prep_time,r.difficulty&&"Nível: "+r.difficulty,por&&"Porções: "+por].filter(Boolean).join(" · ")+"\\n\\nIngredientes\\n"+ing.map(function(i){return "- "+i}).join("\\n")+"\\n\\nModo de preparo\\n"+(r.steps||[]).map(function(x,i){return (i+1)+". "+x}).join("\\n")+"\\n\\nDo caderno Lulu na Cozinha";
+  return r.title+"\n"+[r.prep_time&&"Tempo: "+r.prep_time,r.difficulty&&"Nível: "+r.difficulty,por&&"Porções: "+por].filter(Boolean).join(" · ")+"\n\nIngredientes\n"+ing.map(function(i){return "- "+i}).join("\n")+"\n\nModo de preparo\n"+(r.steps||[]).map(function(x,i){return (i+1)+". "+x}).join("\n")+"\n\nDo caderno Lulu na Cozinha";
 }
 function sharePayload(r){return {title:r.title,prep_time:r.prep_time||"",difficulty:r.difficulty||"",servings:r.servings||"",ingredients:r.ingredients||[],steps:r.steps||[],image:r.image_url||""}}
 function recipeUrl(r){
@@ -868,13 +868,13 @@ function shareLink(){
 }
 function shareWhatsApp(){
   var r=byId(S.id);if(!r)return;var url=recipeUrl(r);
-  var msg=recipeText(r)+"\\n\\nAbrir receita: "+url;
+  var msg=recipeText(r)+"\n\nAbrir receita: "+url;
   window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");
 }
 function shareRec(){
   var r=byId(S.id);if(!r)return;var url=recipeUrl(r),t=recipeText(r);
   if(navigator.share)navigator.share({title:r.title,text:t,url:url}).catch(function(){});
-  else if(navigator.clipboard)navigator.clipboard.writeText(t+"\\n\\n"+url).then(function(){toast("Receita e link copiados")});
+  else if(navigator.clipboard)navigator.clipboard.writeText(t+"\n\n"+url).then(function(){toast("Receita e link copiados")});
 }
 var CK=null,WL=null;
 async function wakeOn(){try{if(navigator.wakeLock)WL=await navigator.wakeLock.request("screen")}catch(e){}}
@@ -993,8 +993,8 @@ function planShop(){
 document.addEventListener("change",function(e){var t=e.target;
   if(t.dataset&&t.dataset.plsel!==undefined&&t.value){var p=planGet(),d=t.dataset.plsel;p[d]=(p[d]||[]).concat([t.value]);planSet(p);var y=window.scrollY;draw();window.scrollTo(0,y)}});
 var HS=[],CUR=0,HK="",SKIP=false;
-function hkey(){return S.v+"|"+(S.id||"")+"|"+(S.cat||"")+"|"+(S.tag||"")+"|"+((S.pv&&S.pv.rec&&S.pv.rec.title)||"")}
-function snap(){return {v:S.v,cat:S.cat,tag:S.tag,q:S.q,id:S.id,pv:S.pv,pvBack:S.pvBack,edit:S.edit,miss:S.miss}}
+function hkey(){return S.v+"|"+(S.id||"")+"|"+(S.cat||"")+"|"+(S.tag||"")+"|"+(S.onlyFav?"fav":"all")+"|"+((S.pv&&S.pv.rec&&S.pv.rec.title)||"")}
+function snap(){return {v:S.v,cat:S.cat,tag:S.tag,q:S.q,id:S.id,pv:S.pv,pvBack:S.pvBack,edit:S.edit,miss:S.miss,onlyFav:S.onlyFav}}
 function resetH(){HS.length=0;HK="";CUR=0}
 function trackH(){
   var k=hkey();
