@@ -327,7 +327,7 @@ nav button:active,.chip:active{transform:scale(.96)}
 <script>
 var SB_URL="https://yhgebrxznkkqthjedijz.supabase.co";
 var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
-var RECOV=/type=recovery/.test(location.hash);
+var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
 var sb=supabase.createClient(SB_URL,SB_KEY);
 
 var VERSION="14 · 29/12";
@@ -772,21 +772,36 @@ function shop(){
   (l.length?'<button class="btn alt" data-act="shopshare">Compartilhar ou copiar</button><button class="btn alt" data-act="shopclr">Limpar marcados</button><button class="btn del" data-act="shopall">Limpar tudo</button>':'')}
 function newpw(){return '<div class="login"><div class="banner"><h1>Nova senha</h1><p class="sub">Escolha uma senha nova</p></div><input class="f" id="np1" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 8 caracteres)"><input class="f" id="np2" type="password" autocomplete="new-password" placeholder="Repita a senha"><div class="err" id="nperr"></div><button class="btn" data-act="setpw">Salvar senha</button></div>'}
 async function setPw(){
-  var a=$("np1").value,b=$("np2").value,e=$("nperr");
+  var a=$("np1").value,b=$("np2").value,e=$("nperr"),btn=document.querySelector('[data-act="setpw"]');
   if(a.length<8){e.textContent="Use pelo menos 8 caracteres.";return}
   if(a!==b){e.textContent="As senhas não são iguais.";return}
-  var r=await sb.auth.updateUser({password:a});
-  if(r.error){e.textContent=nice(r.error);return}
-  RECOV=false;history.replaceState(null,"",location.pathname);toast("Senha alterada");await start()}
+  if(btn){btn.disabled=true;btn.textContent="Salvando…"}
+  try{
+    var r=await sb.auth.updateUser({password:a});
+    if(r.error)throw r.error;
+    RECOV=false;
+    await sb.auth.signOut();
+    history.replaceState(null,"",location.pathname);
+    S.user=null;S.err="Senha alterada com sucesso. Entre com sua nova senha.";
+    S.v="login";draw();toast("Senha alterada com sucesso!");
+  }catch(x){
+    e.textContent=nice(x);
+    if(btn){btn.disabled=false;btn.textContent="Salvar senha"}
+  }
+}
 async function forgot(){
   var em=(($("em")||{}).value||"").trim();
   if(!em){S.err="Digite seu e-mail e toque em “Esqueci a senha”.";draw();return}
   if(!navigator.onLine){toast("Conecte-se à internet para solicitar a recuperação.");return}
   var b=document.querySelector('[data-act="forgot"]');if(b){b.disabled=true;b.textContent="Enviando…"}
-  var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
-  if(b){b.disabled=false;b.textContent="Esqueci a senha"}
-  if(r.error){toast(nice(r.error));return}
-  toast("Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Confira também o spam.")}
+  try{
+    var redirect=location.origin+location.pathname+"?flow=recovery";
+    var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:redirect});
+    if(r.error)throw r.error;
+    toast("Se o e-mail estiver cadastrado, enviamos um link para criar uma senha nova. Confira também o spam.");
+  }catch(x){toast(nice(x))}
+  finally{if(b){b.disabled=false;b.textContent="Esqueci a senha"}}
+}
 async function hardRefresh(){
   toast("Verificando atualizações…");
   try{
@@ -1132,9 +1147,23 @@ document.addEventListener("change",async function(e){
   try{if(sessionStorage.getItem("lulu_sp")){var sp=$("splash");if(sp)sp.remove()}else{sessionStorage.setItem("lulu_sp","1");setTimeout(function(){var sp=$("splash");if(sp)sp.remove()},2700)}}catch(e){var sp2=$("splash");if(sp2)sp2.remove()}
   if("serviceWorker"in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").catch(function(){})}
   try{
+    var params=new URLSearchParams(location.search),code=params.get("code");
+    if(code&&params.get("flow")==="recovery"){
+      var exchanged=await sb.auth.exchangeCodeForSession(code);
+      if(exchanged.error)throw exchanged.error;
+      RECOV=true;
+      history.replaceState(null,"",location.pathname+"?flow=recovery");
+    }
     var r=await sb.auth.getSession();
-    if(r.data&&r.data.session){S.user=r.data.session.user;if(RECOV){S.v="newpw";draw()}else await start()}
-    else{S.v="login";draw()}
+    if(r.data&&r.data.session){
+      S.user=r.data.session.user;
+      if(RECOV){S.v="newpw";draw()}
+      else await start()
+    }else{
+      S.v="login";
+      if(RECOV)S.err="O link de recuperação expirou ou não pôde ser validado. Solicite um novo e-mail.";
+      draw()
+    }
   }catch(e){
     S.err="Não consegui iniciar a conexão agora. Confira sua internet e toque em Atualizar o app.";
     S.v="login";
