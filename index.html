@@ -331,6 +331,11 @@ nav button:active,.chip:active{transform:scale(.96)}
 .welcome-tip span{color:var(--mut);font-size:13px;line-height:1.5}
 .welcome .btn{margin-top:16px;width:100%}
 #app>.welcome{min-height:calc(100dvh - 40px)}
+
+/* Ajustes de navegação e imagens das sugestões — versão 17 */
+@media (max-width:999px){nav button.nav-new{width:58px;min-width:58px;max-width:58px;height:58px;min-height:58px;flex:0 0 58px;border-radius:50%;padding:0;margin-top:-18px;font-size:0;gap:0}nav button.nav-new .ic{width:29px;height:29px}}
+@media (min-width:1000px){nav button.nav-new{width:58px;min-width:58px;height:58px;min-height:58px;flex:0 0 58px;border-radius:50%;justify-content:center;padding:0;margin:8px auto;font-size:0;gap:0}nav button.nav-new .ic{width:29px;height:29px}}
+.th img{display:block}
 </style>
 </head>
 <body>
@@ -344,7 +349,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
 var sb=null,SB_INIT_ERROR=null;try{if(typeof supabase==="undefined"||!supabase.createClient)throw new Error("A biblioteca de conexão não carregou.");sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){SB_INIT_ERROR=e}
 
-var VERSION="16 · 29/12";
+var VERSION="17 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -487,12 +492,12 @@ function sugHtml(){
 async function loadSugImgs(){
   if(S.li||!navigator.onLine)return;S.li=true;S.imgTry=S.imgTry||{};
   try{
-    var todo=curSug().map(function(p){return p.x}).filter(function(x){return wimg()[x.n]===undefined&&!(S.imgTry[x.n]&&Date.now()-S.imgTry[x.n]<600000)});
+    var todo=curSug().map(function(p){return p.x}).filter(function(x){return !wimg()[x.n]&&!(S.imgTry[x.n]&&Date.now()-S.imgTry[x.n]<600000)});
     for(var k=0;k<todo.length;k++){
       var x=todo[k],u=null;
-      try{var r=await ai({action:"photo",q:"Fotografia culinária realista do prato pronto "+x.n+". Mostrar o prato finalizado e servido, em louça bonita, luz natural e enquadramento apetitoso. Não mostrar embalagens, marcas, latas, caixas, ingredientes isolados, pessoas ou colagens."});u=r.image||""}
-      catch(e){try{var wr=await fetch("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(RX[x.n].w));if(wr.ok){var j=await wr.json();u=(j.thumbnail&&j.thumbnail.source)||null}}catch(e2){}}
-      if(u===null){S.imgTry[x.n]=Date.now();continue}
+      try{var r=await ai({action:"photo",q:"Fotografia culinária realista do prato pronto "+x.n+". Mostrar o prato finalizado e servido, em louça bonita, luz natural e enquadramento apetitoso. Não mostrar embalagens, marcas, latas, caixas, ingredientes isolados, pessoas ou colagens."});u=r&&typeof r.image==="string"&&r.image.trim()?r.image.trim():null}catch(e){}
+      if(!u){try{var wr=await fetch("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(RX[x.n].w));if(wr.ok){var j=await wr.json();u=j.thumbnail&&j.thumbnail.source||null}}catch(e2){}}
+      if(!u){S.imgTry[x.n]=Date.now();continue}
       var w=wimg();w[x.n]=u;lsave("lulu_img3",w);
       if(S.v==="home"){var el=$("sug");if(el)el.innerHTML=sugHtml()}
     }
@@ -692,7 +697,7 @@ function home(){
   var um=S.user.user_metadata||{},nk=um.apelido,n=S.rows.length;
   return (S.offline?'<div class="off">Sem internet: mostrando as receitas salvas no aparelho.</div>':'')+
   '<div class="banner"><p class="hi">'+greet()+(nk?', '+esc(nk):'')+'</p><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p>'+(nk?'':'<button class="link" data-go="me" style="margin:12px 0 0">Como devemos te chamar? Toque aqui</button>')+(um.city?'':'<br><button class="link" data-go="me" style="margin:6px 0 0">Onde você está? Escolha sua cidade</button>')+'</div>'+
-  locCard()+'<div class="search">'+ic("search",20)+'<input id="q" placeholder="Buscar uma receita" value="'+esc(S.q)+'"></div>'+
+  locCard()+'<div class="search">'+ic("search",20)+'<input id="q" placeholder="Buscar no seu caderno" value="'+esc(S.q)+'"></div><button class="link" data-go="busca" style="margin:-6px 0 18px">Buscar receitas e vídeos na internet →</button>'+
   '<section class="quick-area"><p class="lbl">Quanto tempo você tem?</p><div class="quick-grid"><button class="quick-btn" data-quick="5"><b>5 min</b><small>bem rapidinho</small></button><button class="quick-btn" data-quick="15"><b>15 min</b><small>sem complicação</small></button><button class="quick-btn" data-quick="30"><b>30 min</b><small>para caprichar</small></button></div></section>'+
   '<p class="lbl">Sugestões para hoje</p><div id="sug">'+sugHtml()+'</div>'+
   '<section class="fresh-area"><div class="section-head"><div><p class="lbl">Descobertas</p><h3>Receitas novinhas</h3></div><button class="link" data-act="refreshfresh">↻ Buscar novidades</button></div><div id="fresh">'+freshHtml()+'</div></section>'+
@@ -1073,7 +1078,7 @@ function form(){
   '<div class="err" id="ferr"></div><button class="btn" data-act="save" id="sbtn">Salvar receita</button>'+
   (r.id?'<button class="btn del" data-act="del">Apagar esta receita</button>':'')}
 function nav(){
-  var n=[["home","home","Início"],["busca","search","Buscar"],["caderno","book","Caderno"],["add","plus","Nova"],["shop","cart","Lista"],["me","user","Perfil"]],cur=S.v==="pv"?(S.pvBack||"home"):S.v;
+  var n=[["home","home","Início"],["caderno","book","Caderno"],["add","plus","Nova"],["shop","cart","Lista"],["me","user","Perfil"]],cur=S.v==="pv"?(S.pvBack||"home"):S.v;
   $("nav").innerHTML=n.map(function(x){var on=(cur===x[0]||(x[0]==="caderno"&&(cur==="list"||cur==="recipe"))||(x[0]==="add"&&cur==="form")||(x[0]==="shop"&&cur==="plan"));return '<button class="'+(on?'on ':'')+(x[0]==="add"?'nav-new':'')+'" data-go="'+x[0]+'">'+ic(x[1],x[0]==="add"?29:24)+x[2]+'</button>'}).join('')}
 function draw(){
   var f={login:login,welcome:welcome,feedback:feedback,home:home,list:list,recipe:recipe,form:form,favs:favs,caderno:caderno,shared:sharedView,me:me,pv:pv,busca:busca,shop:shop,newpw:newpw,plan:plan};
