@@ -305,6 +305,18 @@ nav button:active,.chip:active{transform:scale(.96)}
 @media(min-width:760px){.app{max-width:900px}.login{max-width:460px}}
 @media(max-width:380px){.brand-mark{width:82px;height:82px;border-radius:26px}.login{padding-left:14px;padding-right:14px}}
 @media(prefers-reduced-motion:reduce){.brand-mark{animation:none}.item,.cat,.quick-btn,.chip,.btn,nav button{transition:none}}
+
+/* Onboarding, perfil e contato — versão 14 */
+.welcome{max-width:520px;margin:clamp(26px,8vh,72px) auto 30px;padding:24px 20px;text-align:center}
+.welcome .brand-mark{margin:0 auto 22px}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.welcome h2{font-size:clamp(27px,6vw,36px);line-height:1.14;margin:8px 0 12px}
+.welcome .sub{line-height:1.65;margin:0 auto 22px;max-width:390px}
+.welcome-tip{display:flex;flex-direction:column;gap:5px;text-align:left;padding:15px 16px;margin:10px 0;border:1px solid #eee5e8;border-radius:17px;background:#fffafb}
+.welcome-tip b{color:#758f79;font-size:14px}
+.welcome-tip span{color:var(--mut);font-size:13px;line-height:1.5}
+.welcome .btn{margin-top:16px;width:100%}
+#app>.welcome{min-height:calc(100dvh - 40px)}
 </style>
 </head>
 <body>
@@ -674,7 +686,7 @@ function me(){
   '<label class="fl" for="m_city">Cidade (para personalizar o clima)</label><input class="f" id="m_city" value="'+esc(m.city||"")+'" autocomplete="off" placeholder="Comece a digitar sua cidade"><div id="m_sug"></div>'+
   '<p style="color:var(--mut);font-size:14px">Usamos somente a cidade escolhida para consultar o clima. Não precisamos do seu endereço completo.</p>'+
   '<div class="err" id="merr"></div><button class="btn" data-act="saveme" id="mbtn">Salvar perfil</button>'+
-  '<h3>Seu caderno</h3><button class="btn alt" data-act="backup">Exportar meu livro de receitas</button><button class="btn alt" data-go="feedback">Enviar sugestão ou relatar problema</button>'+
+  '<h3>Seu caderno</h3><button class="btn alt" data-act="backup">Exportar meu livro de receitas</button><p class="pvnote">O arquivo inclui os dados das receitas, mas não baixa as fotos armazenadas na nuvem.</p><button class="btn alt" data-go="feedback">Enviar sugestão ou relatar problema</button>'+
   (devOn()?'<h3>Ferramentas</h3><button class="btn alt" data-act="testai">Testar a IA</button><div id="mtest" class="pvnote">'+lastErr()+'</div>':'')+
   '<button class="btn alt" data-act="hardrefresh">Atualizar o app</button><button class="btn alt" data-act="logout">Sair da conta</button><p class="pvnote" style="text-align:center" data-act="vtap">Versão '+VERSION+'</p>';
 }
