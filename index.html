@@ -1094,10 +1094,16 @@ async function up(path,blob){var r=await sb.storage.from("recipe-photos").upload
 function nice(e){var m=(e&&e.message)||"";if(/Invalid login/i.test(m))return "E-mail ou senha incorretos.";if(/^fn_404/.test(m))return "A função lulu-ai não foi encontrada no Supabase. Ela precisa existir com esse nome exato.";if(/^fn_401/.test(m))return "O Supabase bloqueou a chamada (Verify JWT está ligado). Desligue e salve.";if(/rate limit|over_email/i.test(m))return "Muitos pedidos de e-mail. Espere um pouco e tente de novo.";if(/not authorized/i.test(m))return "O Supabase só envia e-mail para quem está na equipe do projeto (limite do plano grátis).";if(/sem_receita/.test(m))return "O vídeo não traz a receita escrita.";if(/yt_sem_chave/.test(m))return "Falta a chave do YouTube nos Secrets do Supabase.";if(/nao_receita/.test(m))return "Isso não parece ser uma receita.";if(/^ia_limite/.test(m))return "A IA atingiu o limite de hoje. Tente amanhã ou preencha à mão.";if(/^ia_sem_chave/.test(m))return "Falta a chave da IA nos Secrets do Supabase.";if(/^ia/.test(m))return "A IA não respondeu agora. Tente de novo em instantes.";if(/^auth/.test(m))return "A IA não reconheceu seu login. Saia e entre de novo.";if(/Failed to send/i.test(m))return "Não cheguei à função. Confira se ela está publicada como lulu-ai, com Verify JWT desligado.";if(/non-2xx|not found|404|401|Invalid JWT/i.test(m))return "A função respondeu com erro ("+m.slice(0,50)+").";if(/fetch|network/i.test(m))return "Sem conexão com a internet.";return "Algo deu errado. Tente de novo."}
 
 async function doLogin(){
-  var b=$("lbtn");b.disabled=true;b.textContent="Entrando…";
-  var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
-  if(r.error){S.err=nice(r.error);draw();return}
-  S.err="";S.user=r.data.user;await start();
+  if(!sb){S.err="A conexão do aplicativo não foi inicializada. Tente novamente.";draw();return}
+  var b=$("lbtn");if(b){b.disabled=true;b.textContent="Entrando…"}
+  try{
+    var r=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+    if(r.error)throw r.error;
+    S.err="";S.user=r.data.user;await start();
+  }catch(e){
+    S.err=nice(e);
+    draw();
+  }
 }
 async function start(){resetH();await load();var meta=S.user.user_metadata||{};S.v=meta.lulu_onboarding_done?"home":"welcome";draw()}
 async function save(){
