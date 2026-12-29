@@ -1147,21 +1147,19 @@ document.addEventListener("change",async function(e){
   try{if(sessionStorage.getItem("lulu_sp")){var sp=$("splash");if(sp)sp.remove()}else{sessionStorage.setItem("lulu_sp","1");setTimeout(function(){var sp=$("splash");if(sp)sp.remove()},2700)}}catch(e){var sp2=$("splash");if(sp2)sp2.remove()}
   if("serviceWorker"in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register("sw.js").catch(function(){})}
   try{
-    var params=new URLSearchParams(location.search),code=params.get("code");
-    if(code&&params.get("flow")==="recovery"){
-      var exchanged=await sb.auth.exchangeCodeForSession(code);
-      if(exchanged.error)throw exchanged.error;
-      RECOV=true;
-      history.replaceState(null,"",location.pathname+"?flow=recovery");
-    }
+    var params=new URLSearchParams(location.search),isRecoveryReturn=params.get("flow")==="recovery"&&params.has("code");
+    // O Supabase JS v2 detecta e troca automaticamente o código PKCE durante getSession().
     var r=await sb.auth.getSession();
     if(r.data&&r.data.session){
       S.user=r.data.session.user;
-      if(RECOV){S.v="newpw";draw()}
-      else await start()
+      if(isRecoveryReturn)RECOV=true;
+      if(RECOV){
+        history.replaceState(null,"",location.pathname);
+        S.v="newpw";draw()
+      }else await start()
     }else{
       S.v="login";
-      if(RECOV)S.err="O link de recuperação expirou ou não pôde ser validado. Solicite um novo e-mail.";
+      if(RECOV||isRecoveryReturn)S.err="O link de recuperação expirou ou não pôde ser validado. Solicite um novo e-mail.";
       draw()
     }
   }catch(e){
