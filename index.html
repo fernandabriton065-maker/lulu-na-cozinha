@@ -513,7 +513,7 @@ function openSug(i){var x=SUGG[i];if(!x)return;markSugSeen(x.n);pvOpen(recOf(x),
 async function addSug(i){var x=SUGG[i];if(!x)return;markSugSeen(x.n);await addRec(recOf(x),{image:wimg()[x.n]||null,source:x.u,note:"Receita sugerida pelo Lulu. Consulte a fonte original para conferir detalhes e variações."})}
 async function addRec(rec,ex){
   if(S.offline||!navigator.onLine){toast("Sem internet.");return false}
-  var row={title:rec.title,category:rec.category||"Minhas receitas",tags:rec.tags||[],prep_time:rec.prep_time||null,difficulty:rec.difficulty||null,servings:rec.servings||null,ingredients:rec.ingredients||[],steps:rec.steps||[],notes:rec.notes||(ex&&ex.note)||null,image_url:(ex&&ex.image)||null,source_url:(ex&&ex.source)||null};
+  var row={user_id:S.user.id,title:rec.title,category:rec.category||"Minhas receitas",tags:rec.tags||[],prep_time:rec.prep_time||null,difficulty:rec.difficulty||null,servings:rec.servings||null,ingredients:rec.ingredients||[],steps:rec.steps||[],notes:rec.notes||(ex&&ex.note)||null,image_url:(ex&&ex.image)||null,source_url:(ex&&ex.source)||null};
   var i=await sb.from("recipes").insert(row).select().single();
   if(i.error){toast(nice(i.error));return false}
   await load();S.id=i.data.id;S.v="recipe";draw();toast("Adicionada ao seu caderno");return true}
@@ -1144,7 +1144,7 @@ async function start(){resetH();S.urls={};await load();var meta=S.user.user_meta
 async function save(){
   var t=$("f_title").value.trim();if(!t){$("ferr").textContent="Dê um nome para a receita.";return}
   if(S.offline||!navigator.onLine){$("ferr").textContent="Sem internet. Conecte-se para salvar.";return}
-  var row={title:t,category:$("f_cat").value,tags:tagsOf($("f_tags").value),prep_time:$("f_time").value.trim()||null,difficulty:$("f_dif").value||null,servings:$("f_por").value.trim()||null,ingredients:lines($("f_ing").value),steps:lines($("f_steps").value),notes:$("f_notes").value.trim()||null};
+  var row={user_id:S.user.id,title:t,category:$("f_cat").value,tags:tagsOf($("f_tags").value),prep_time:$("f_time").value.trim()||null,difficulty:$("f_dif").value||null,servings:$("f_por").value.trim()||null,ingredients:lines($("f_ing").value),steps:lines($("f_steps").value),notes:$("f_notes").value.trim()||null};
   row.source_url=(S.edit&&S.edit.source_url)||null;
   var b=$("sbtn");b.disabled=true;b.textContent="Salvando…";
   try{
