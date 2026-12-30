@@ -1,4 +1,4 @@
-const CACHE = "lulu-v20";
+const CACHE = "lulu-v21";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./lulu-icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
