@@ -1109,7 +1109,7 @@ async function createAccount(){
   if(!sb){S.err="A conexão do aplicativo não foi inicializada. Tente novamente.";draw();return}
   var name=$("su_name").value.trim(),email=$("su_email").value.trim().toLowerCase(),password=$("su_pw").value,confirmPassword=$("su_confirm").value;
   if(name.length<2){S.err="Digite seu nome para continuar.";draw();return}
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){S.err="Digite um e-mail válido.";draw();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){S.err="Digite um e-mail válido.";draw();return}
   if(password.length<8){S.err="Sua senha precisa ter pelo menos 8 caracteres.";draw();return}
   if(password!==confirmPassword){S.err="As senhas não são iguais. Confira e tente novamente.";draw();return}
   var b=$("subtn");if(b){b.disabled=true;b.textContent="Criando sua conta…"}
