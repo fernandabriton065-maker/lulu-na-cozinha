@@ -1114,7 +1114,7 @@ async function createAccount(){
   if(password!==confirmPassword){S.err="As senhas não são iguais. Confira e tente novamente.";draw();return}
   var b=$("subtn");if(b){b.disabled=true;b.textContent="Criando sua conta…"}
   try{
-    var r=await sb.auth.signUp({email:email,password:password,options:{data:{nome:name,apelido:name.split(/\\s+/)[0],lulu_onboarding_done:false},emailRedirectTo:location.origin+location.pathname}});
+    var r=await sb.auth.signUp({email:email,password:password,options:{data:{nome:name,apelido:name.split(/\s+/)[0],lulu_onboarding_done:false},emailRedirectTo:location.origin+location.pathname}});
     if(r.error)throw r.error;
     S.err="";
     if(r.data&&r.data.session&&r.data.user){S.user=r.data.user;await start()}
