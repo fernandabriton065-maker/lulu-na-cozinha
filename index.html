@@ -349,7 +349,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
 var sb=null,SB_INIT_ERROR=null;try{if(typeof supabase==="undefined"||!supabase.createClient)throw new Error("A biblioteca de conexão não carregou.");sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){SB_INIT_ERROR=e}
 
-var VERSION="19 · 30/12";
+var VERSION="20 · 30/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -398,16 +398,18 @@ async function sign(paths){
   try{var r=await sb.storage.from("recipe-photos").createSignedUrls(need,3600);
     (r.data||[]).forEach(function(d){if(d.signedUrl)S.urls[d.path]=d.signedUrl})}catch(e){}
 }
+function userKey(name){return "lulu_"+name+"_"+(S.user&&S.user.id?S.user.id:"anon")}
 async function load(){
+  var cacheKey=userKey("cache");
   try{
     var r=await sb.from("recipes").select("*").order("created_at",{ascending:false});
     if(r.error)throw r.error;
     S.rows=r.data;S.offline=false;
-    try{localStorage.setItem("lulu_cache",JSON.stringify(r.data))}catch(e){}
+    try{localStorage.setItem(cacheKey,JSON.stringify(r.data))}catch(e){}
     await sign(r.data.reduce(function(a,x){return a.concat([x.photo_path,x.result_photo_path])},[]));
   }catch(e){
     S.offline=true;
-    try{S.rows=JSON.parse(localStorage.getItem("lulu_cache")||"[]")}catch(x){S.rows=[]}
+    try{S.rows=JSON.parse(localStorage.getItem(cacheKey)||"[]")}catch(x){S.rows=[]}
   }
 }
 
@@ -798,8 +800,8 @@ function openVid(id){
   d.addEventListener("click",function(e){if(e.target===d||e.target.classList.contains("vclose")){d.remove();SKIP=true;history.back()}});
   try{history.pushState({ov:1},"")}catch(x){}
   document.body.appendChild(d)}
-function shopGet(){try{return JSON.parse(localStorage.getItem("lulu_shop")||"[]")}catch(e){return []}}
-function shopSet(l){try{localStorage.setItem("lulu_shop",JSON.stringify(l))}catch(e){}}
+function shopGet(){try{return JSON.parse(localStorage.getItem(userKey("shop"))||"[]")}catch(e){return []}}
+function shopSet(l){try{localStorage.setItem(userKey("shop"),JSON.stringify(l))}catch(e){}}
 function shopCnt(){var n=shopGet().filter(function(x){return !x.d}).length;return n?" ("+n+")":""}
 function toShop(){
   var r=byId(S.id),b=parseInt(r.servings,10)||0,f=b?curServ(r)/b:1,l=shopGet(),add=(f===1?r.ingredients:scaleIng(r.ingredients||[],f))||[],n=0;
@@ -977,8 +979,8 @@ document.addEventListener("input",function(e){if(e.target.id==="m_city"){S.pick=
 async function favById(id){var r=byId(id);if(!r)return;var y=window.scrollY,v=!r.is_favorite;r.is_favorite=v;draw();window.scrollTo(0,y);
   var u=await sb.from("recipes").update({is_favorite:v}).eq("id",id);if(u.error){r.is_favorite=!v;draw();toast(nice(u.error))}}
 var DIAS=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-function planGet(){try{return JSON.parse(localStorage.getItem("lulu_plan")||"{}")}catch(e){return {}}}
-function planSet(p){try{localStorage.setItem("lulu_plan",JSON.stringify(p))}catch(e){}}
+function planGet(){try{return JSON.parse(localStorage.getItem(userKey("plan"))||"{}")}catch(e){return {}}}
+function planSet(p){try{localStorage.setItem(userKey("plan"),JSON.stringify(p))}catch(e){}}
 function plan(){
   var p=planGet(),opts='<option value="">Adicionar receita…</option>'+S.rows.map(function(r){return '<option value="'+r.id+'">'+esc(r.title)+'</option>'}).join('');
   return '<button class="back" data-act="shopback">'+ic("back",18)+'Voltar</button><h2>Cardápio da semana</h2><p class="sub">Escolha as receitas de cada dia e gere uma lista de compras única.</p>'+
@@ -1105,13 +1107,18 @@ function shrink(file,max){
 async function up(path,blob){var r=await sb.storage.from("recipe-photos").upload(path,blob,{upsert:true,contentType:"image/jpeg"});if(r.error)throw r.error}
 function nice(e){var m=(e&&e.message)||"";if(/already registered|already exists|user already/i.test(m))return "Este e-mail já tem uma conta. Entre ou use a recuperação de senha.";if(/password should be at least|weak_password/i.test(m))return "Escolha uma senha mais forte, com pelo menos 8 caracteres.";if(/invalid email/i.test(m))return "Digite um e-mail válido.";if(/Invalid login/i.test(m))return "E-mail ou senha incorretos.";if(/^fn_404/.test(m))return "A função lulu-ai não foi encontrada no Supabase. Ela precisa existir com esse nome exato.";if(/^fn_401/.test(m))return "O Supabase bloqueou a chamada (Verify JWT está ligado). Desligue e salve.";if(/rate limit|over_email/i.test(m))return "Muitos pedidos de e-mail. Espere um pouco e tente de novo.";if(/not authorized/i.test(m))return "O Supabase só envia e-mail para quem está na equipe do projeto (limite do plano grátis).";if(/sem_receita/.test(m))return "O vídeo não traz a receita escrita.";if(/yt_sem_chave/.test(m))return "Falta a chave do YouTube nos Secrets do Supabase.";if(/nao_receita/.test(m))return "Isso não parece ser uma receita.";if(/^ia_limite/.test(m))return "A IA atingiu o limite de hoje. Tente amanhã ou preencha à mão.";if(/^ia_sem_chave/.test(m))return "Falta a chave da IA nos Secrets do Supabase.";if(/^ia/.test(m))return "A IA não respondeu agora. Tente de novo em instantes.";if(/^auth/.test(m))return "A IA não reconheceu seu login. Saia e entre de novo.";if(/Failed to send/i.test(m))return "Não cheguei à função. Confira se ela está publicada como lulu-ai, com Verify JWT desligado.";if(/non-2xx|not found|404|401|Invalid JWT/i.test(m))return "A função respondeu com erro ("+m.slice(0,50)+").";if(/fetch|network/i.test(m))return "Sem conexão com a internet.";return "Algo deu errado. Tente de novo."}
 
+function signupError(message){
+  var box=$("su_err"),button=$("subtn");
+  if(box)box.textContent=message;else{S.err=message;draw()}
+  if(button){button.disabled=false;button.textContent="Criar conta"}
+}
 async function createAccount(){
-  if(!sb){S.err="A conexão do aplicativo não foi inicializada. Tente novamente.";draw();return}
+  if(!sb){signupError("A conexão do aplicativo não foi inicializada. Tente novamente.");return}
   var name=$("su_name").value.trim(),email=$("su_email").value.trim().toLowerCase(),password=$("su_pw").value,confirmPassword=$("su_confirm").value;
-  if(name.length<2){S.err="Digite seu nome para continuar.";draw();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){S.err="Digite um e-mail válido.";draw();return}
-  if(password.length<8){S.err="Sua senha precisa ter pelo menos 8 caracteres.";draw();return}
-  if(password!==confirmPassword){S.err="As senhas não são iguais. Confira e tente novamente.";draw();return}
+  if(name.length<2){signupError("Digite seu nome para continuar.");return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){signupError("Digite um e-mail válido.");return}
+  if(password.length<8){signupError("Sua senha precisa ter pelo menos 8 caracteres.");return}
+  if(password!==confirmPassword){signupError("As senhas não são iguais. Confira e tente novamente.");return}
   var b=$("subtn");if(b){b.disabled=true;b.textContent="Criando sua conta…"}
   try{
     var r=await sb.auth.signUp({email:email,password:password,options:{data:{nome:name,apelido:name.split(/\s+/)[0],lulu_onboarding_done:false},emailRedirectTo:location.origin+location.pathname}});
@@ -1119,7 +1126,7 @@ async function createAccount(){
     S.err="";
     if(r.data&&r.data.session&&r.data.user){S.user=r.data.user;await start()}
     else{S.signupEmail=email;S.v="signupPending";draw()}
-  }catch(e){S.err=nice(e);draw()}
+  }catch(e){signupError(nice(e))}
 }
 async function doLogin(){
   if(!sb){S.err="A conexão do aplicativo não foi inicializada. Tente novamente.";draw();return}
@@ -1133,7 +1140,7 @@ async function doLogin(){
     draw();
   }
 }
-async function start(){resetH();await load();var meta=S.user.user_metadata||{};S.v=meta.lulu_onboarding_done?"home":"welcome";draw()}
+async function start(){resetH();S.urls={};await load();var meta=S.user.user_metadata||{};S.v=meta.lulu_onboarding_done?"home":"welcome";draw()}
 async function save(){
   var t=$("f_title").value.trim();if(!t){$("ferr").textContent="Dê um nome para a receita.";return}
   if(S.offline||!navigator.onLine){$("ferr").textContent="Sem internet. Conecte-se para salvar.";return}
@@ -1220,7 +1227,7 @@ document.addEventListener("click",async function(e){
   if(d.act==="backlogin"){S.err="";S.v="login";draw();return}
   if(d.act==="createaccount"){createAccount();return}
   if(d.act==="login"){doLogin();return}
-  if(d.act==="logout"){await sb.auth.signOut();S.user=null;S.rows=[];resetH();S.v="login";draw();return}
+  if(d.act==="logout"){await sb.auth.signOut();S.user=null;S.rows=[];S.urls={};resetH();S.v="login";draw();return}
   if(d.act==="fav"){toggleFav();return}
   if(d.act==="save"){save();return}
   if(d.act==="del"){del();return}
