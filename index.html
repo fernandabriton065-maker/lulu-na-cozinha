@@ -66,7 +66,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--ca
 nav div{display:flex;max-width:480px;margin:0 auto}
 nav button{flex:1;border:0;background:none;color:var(--mut);font:600 12px Nunito,sans-serif;cursor:pointer;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button.on{color:var(--sage)}
-nav button.nav-new{color:#fff;background:#668b6d;border-radius:18px;min-width:62px;min-height:58px;margin-top:-18px;padding:7px 12px;box-shadow:0 5px 14px rgba(72,111,79,.24);gap:2px}
+nav button.nav-new{color:#fff;background:#668b6d;border-radius:50%;width:58px;height:58px;min-width:58px;max-width:58px;min-height:58px;flex:0 0 58px;aspect-ratio:1/1;margin:-18px auto 0;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(72,111,79,.24);gap:0;font-size:0}
 nav button.nav-new .ic{width:29px;height:29px;stroke-width:2}
 nav button.nav-new.on{background:#527a5a;color:#fff}
 .caderno-tabs{margin:12px 0 18px}
@@ -349,7 +349,7 @@ var SB_KEY="sb_publishable_WWyLftD4R7j6QEV0g_sVRA_V0k_5yoK";
 var RECOV=/type=recovery/.test(location.hash)||new URLSearchParams(location.search).get("flow")==="recovery";
 var sb=null,SB_INIT_ERROR=null;try{if(typeof supabase==="undefined"||!supabase.createClient)throw new Error("A biblioteca de conexão não carregou.");sb=supabase.createClient(SB_URL,SB_KEY)}catch(e){SB_INIT_ERROR=e}
 
-var VERSION="17 · 29/12";
+var VERSION="18 · 29/12";
 var I={
 home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
 plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
@@ -594,30 +594,40 @@ async function vidAdd(i){
   catch(e){await addRec({title:v.title,category:"Minhas receitas",tags:[],notes:"Vídeo do YouTube de "+v.channel+". A receita escrita não foi encontrada."},{image:v.thumb,source:url});toast(/sem_receita/.test(e.message||"")?"O vídeo não traz a receita escrita. Salvei só o vídeo.":nice(e))}}
 function audioBox(){var st=S.rec||0;
   return '<button class="mic'+(st===1?' rec':'')+'" data-act="rec" aria-label="Gravar"'+(st===2?' disabled':'')+'>'+ic(st===1?"stop":"mic",40)+'</button><p class="hint">'+(st===0?'Toque e conte a receita falando':st===1?'Gravando… toque para terminar':'Organizando… pode levar até 30 segundos')+'</p>'}
-var REC={ctx:null,src:null,proc:null,stream:null,buf:[],n:0,t:null,iv:null,t0:0,acc:0,cnt:0};
+var REC={ctx:null,src:null,proc:null,gain:null,stream:null,buf:[],n:0,t:null,iv:null,t0:0,acc:0,cnt:0};
 function setRec(n){S.rec=n;var a=$("audio");if(a)a.innerHTML=audioBox()}
 function fmtT(x){var m=Math.floor(x/60),q=Math.floor(x%60);return (m<10?"0":"")+m+":"+(q<10?"0":"")+q}
 async function recStart(){
   try{REC.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}})}catch(e){toast("Permita o microfone para gravar.");return}
   var AC=window.AudioContext||window.webkitAudioContext;
   try{REC.ctx=new AC({sampleRate:16000})}catch(e){REC.ctx=new AC()}
+  if(REC.ctx.state==="suspended")await REC.ctx.resume();
   var ratio=REC.ctx.sampleRate/16000;REC.buf=[];REC.n=0;REC.acc=0;REC.cnt=0;
   REC.src=REC.ctx.createMediaStreamSource(REC.stream);
   REC.proc=REC.ctx.createScriptProcessor(4096,1,1);
+  REC.gain=REC.ctx.createGain();REC.gain.gain.value=0;
   REC.proc.onaudioprocess=function(e){
     var d=e.inputBuffer.getChannelData(0),out=new Int16Array(Math.ceil(d.length/ratio)+1),k=0;
     for(var i=0;i<d.length;i++){REC.acc+=d[i];REC.cnt++;if(REC.cnt>=ratio){var v=Math.max(-1,Math.min(1,REC.acc/REC.cnt));out[k++]=v<0?v*32768:v*32767;REC.acc=0;REC.cnt=0}}
     REC.buf.push(out.subarray(0,k));REC.n+=k};
-  REC.src.connect(REC.proc);REC.proc.connect(REC.ctx.destination);
+  REC.src.connect(REC.proc);REC.proc.connect(REC.gain);REC.gain.connect(REC.ctx.destination);
   REC.t0=Date.now();setRec(1);
   REC.iv=setInterval(function(){var h=document.querySelector("#audio .hint");if(h)h.textContent="Gravando… "+fmtT((Date.now()-REC.t0)/1000)+" · toque para terminar"},1000);
   REC.t=setTimeout(recStop,720000)}
 function recStop(){
   clearTimeout(REC.t);clearInterval(REC.iv);
-  try{REC.proc.disconnect();REC.src.disconnect()}catch(e){}
+  try{if(REC.proc)REC.proc.disconnect();if(REC.src)REC.src.disconnect();if(REC.gain)REC.gain.disconnect()}catch(e){}
   if(REC.stream)REC.stream.getTracks().forEach(function(t){t.stop()});
-  try{REC.ctx.close()}catch(e){}
+  try{if(REC.ctx)REC.ctx.close()}catch(e){}
   recDone()}
+function toWav(){
+  var samples=new Int16Array(REC.n),off=0;
+  REC.buf.forEach(function(b){samples.set(b,off);off+=b.length});
+  var rate=16000,bytes=44+samples.length*2,ab=new ArrayBuffer(bytes),v=new DataView(ab);
+  function str(p,s){for(var i=0;i<s.length;i++)v.setUint8(p+i,s.charCodeAt(i))}
+  str(0,"RIFF");v.setUint32(4,36+samples.length*2,true);str(8,"WAVE");str(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,samples.length*2,true);
+  for(var i=0;i<samples.length;i++)v.setInt16(44+i*2,samples[i],true);
+  return new Blob([ab],{type:"audio/wav"})}
 var FLD={title:"o nome da receita",prep_time:"o tempo de preparo",difficulty:"o nível (dificuldade)",servings:"as porções",ingredients:"os ingredientes",steps:"o modo de preparo"};
 function ms(k){return S.miss&&S.miss.indexOf(k)>-1?" miss":""}
 function warnBox(){
@@ -629,8 +639,8 @@ async function recDone(){
   setRec(2);
   try{
     if(REC.n<32000)throw new Error("A gravação ficou muito curta.");
-    var blob=await toMp3(),buf=await blob.arrayBuffer();
-    var r=await ai({action:"audio",mime:"audio/mp3",audio:b64(buf)}),rec=r.recipe;
+    var blob=toWav(),buf=await blob.arrayBuffer();
+    var r=await ai({action:"audio",mime:"audio/wav",audio:b64(buf)}),rec=r.recipe;
     rec.tags=(rec.tags||[]).concat(["Minha receita"]);
     S.edit=rec;S.miss=r.missing||[];PH.cover=null;S.v="form";setRec(0);draw();
     toast("Receita organizada. Confira os campos.");
@@ -671,34 +681,29 @@ async function wx(){
   var el=$("sug");if(el&&S.v==="home")el.innerHTML=sugHtml()}
 function freshHtml(){
   var a=S.fresh||[];
-  if(S.freshBusy)return '<p class="sub">Procurando ideias diferentes para você…</p>';
+  if(S.freshBusy)return '<p class="sub">Preparando receitas completas para você…</p>';
   if(S.freshErr)return '<p class="err">'+esc(S.freshErr)+'</p>';
   if(!a.length)return '<p class="sub">Toque em “Buscar novidades” para descobrir receitas diferentes.</p>';
-  return '<div class="fresh-list">'+a.map(function(x,i){return '<button class="item" data-fresh="'+i+'"><div class="th t2">'+ic("dish",26)+'</div><div><b>'+esc(x.name)+'</b><small>'+esc((x.desc||"Uma ideia nova para experimentar")+(x.time?" · "+x.time:""))+'</small></div></button>'}).join('')+'</div>';
+  return '<div class="fresh-list">'+a.map(function(x,i){var r=x.recipe||{};return '<button class="item" data-fresh="'+i+'"><div class="th t2">'+(x.image?'<img src="'+esc(x.image)+'" alt="" loading="lazy">':ic("dish",26))+'</div><div><b>'+esc(r.title||x.name)+'</b><small>'+esc([r.prep_time,r.difficulty,(r.ingredients||[]).length?((r.ingredients||[]).length+" ingredientes"):null].filter(Boolean).join(" · ")||"Toque para ver a receita completa")+'</small></div></button>'}).join('')+'</div>';
 }
 async function refreshFresh(){
   if(!navigator.onLine){toast("Conecte-se à internet para buscar receitas novas.");return}
   S.freshBusy=true;S.freshErr="";S.fresh=[];var el=$("fresh");if(el)el.innerHTML=freshHtml();
   try{
-    var r=await ai({action:"ideas",ingredients:"Sugira 5 receitas novas, variadas e diferentes entre si para descobrir hoje. Não repita pratos muito comuns; misture opções doces e salgadas e considere ingredientes acessíveis no Brasil.",tipo:"variadas",tempo:"variado"});
+    var r=await ai({action:"ideas",ingredients:"Sugira 4 receitas completas, variadas e diferentes entre si para descobrir hoje. Misture doces e salgadas, use ingredientes acessíveis no Brasil. Retorne nomes de receitas reais, não temas ou ideias vagas.",tipo:"variadas",tempo:"variado"});
     var saved={};S.rows.forEach(function(x){if(x.title)saved[x.title.toLowerCase()]=1});
-    var seen=lc("lulu_fresh_seen");
-    var ideas=(r.ideas||[]).filter(function(x){return x&&x.name&&!saved[x.name.toLowerCase()]&&seen.indexOf(x.name.toLowerCase())<0});
-    if(ideas.length<3)ideas=(r.ideas||[]).filter(function(x){return x&&x.name&&!saved[x.name.toLowerCase()]});
-    S.fresh=ideas.slice(0,5);
-    if(!S.fresh.length)throw new Error("A IA não trouxe sugestões desta vez.");
-    S.freshBusy=false;var box=$("fresh");if(box)box.innerHTML=freshHtml();
+    var seen=lc("lulu_fresh_seen");if(!Array.isArray(seen))seen=[];
+    var ideas=(r.ideas||[]).filter(function(x){return x&&x.name&&!saved[x.name.toLowerCase()]&&seen.indexOf(x.name.toLowerCase())<0}).slice(0,4);
+    if(!ideas.length)throw new Error("A IA não trouxe receitas novas desta vez.");
+    var full=await Promise.all(ideas.map(async function(x){var cache=lc("lulu_ai"),k=x.name.toLowerCase();if(cache[k]&&cache[k].rec)return {name:x.name,recipe:cache[k].rec,image:cache[k].img||null};var z=await ai({action:"suggest",name:x.name});if(!z||!z.recipe||!z.recipe.title||!Array.isArray(z.recipe.ingredients)||!Array.isArray(z.recipe.steps))throw new Error("A IA não conseguiu montar a receita completa de "+x.name+".");cache[k]={rec:z.recipe,img:z.image||null};lsave("lulu_ai",cache);return {name:x.name,recipe:z.recipe,image:z.image||null}}));
+    S.fresh=full;S.freshBusy=false;var box=$("fresh");if(box)box.innerHTML=freshHtml();
   }catch(e){S.freshBusy=false;S.freshErr=nice(e);var box2=$("fresh");if(box2)box2.innerHTML=freshHtml()}
-}
-function quickFilter(n){
-  S.quick=+n;S.cat=null;S.tag=null;S.q="";S.v="list";draw();
 }
 function home(){
   var um=S.user.user_metadata||{},nk=um.apelido,n=S.rows.length;
   return (S.offline?'<div class="off">Sem internet: mostrando as receitas salvas no aparelho.</div>':'')+
   '<div class="banner"><p class="hi">'+greet()+(nk?', '+esc(nk):'')+'</p><h1>Lulu na Cozinha</h1><p class="sub">Receitas feitas com amor</p>'+(nk?'':'<button class="link" data-go="me" style="margin:12px 0 0">Como devemos te chamar? Toque aqui</button>')+(um.city?'':'<br><button class="link" data-go="me" style="margin:6px 0 0">Onde você está? Escolha sua cidade</button>')+'</div>'+
   locCard()+'<div class="search">'+ic("search",20)+'<input id="q" placeholder="Buscar no seu caderno" value="'+esc(S.q)+'"></div><button class="link" data-go="busca" style="margin:-6px 0 18px">Buscar receitas e vídeos na internet →</button>'+
-  '<section class="quick-area"><p class="lbl">Quanto tempo você tem?</p><div class="quick-grid"><button class="quick-btn" data-quick="5"><b>5 min</b><small>bem rapidinho</small></button><button class="quick-btn" data-quick="15"><b>15 min</b><small>sem complicação</small></button><button class="quick-btn" data-quick="30"><b>30 min</b><small>para caprichar</small></button></div></section>'+
   '<p class="lbl">Sugestões para hoje</p><div id="sug">'+sugHtml()+'</div>'+
   '<section class="fresh-area"><div class="section-head"><div><p class="lbl">Descobertas</p><h3>Receitas novinhas</h3></div><button class="link" data-act="refreshfresh">↻ Buscar novidades</button></div><div id="fresh">'+freshHtml()+'</div></section>'+
   '<p class="lbl">Seu caderno</p><div class="grid">'+CATS.map(function(c){var k=S.rows.filter(function(r){return inCat(r,c[0])}).length;return '<button class="cat t'+c[3]+'" data-cat="'+c[0]+'">'+ic(c[1],34)+'<div><b>'+c[0]+'</b><small>'+(k?k+(k===1?" receita":" receitas"):c[2])+'</small></div></button>'}).join('')+'</div>'+
@@ -736,11 +741,10 @@ async function saveMe(){
   }catch(e){b.disabled=false;b.textContent="Salvar";$("merr").textContent=nice(e)}}
 function list(){
   var l=S.rows.filter(function(r){return S.cat?inCat(r,S.cat):S.tag?(r.tags||[]).indexOf(S.tag)>-1:true});
-  if(S.quick){l=l.filter(function(r){var m=mins(r.prep_time);return m!==null&&m<=S.quick});}
   var q=S.q.trim().toLowerCase();
   if(q)l=l.filter(function(r){return (r.title+" "+(r.tags||[]).join(" ")+" "+(r.ingredients||[]).join(" ")).toLowerCase().indexOf(q)>-1});
-  return '<button class="back" data-go="home">'+ic("back",18)+'Início</button><h2>'+esc(S.quick?"Até "+S.quick+" minutos":(q?"Resultados":(S.cat||S.tag)))+'</h2><p class="sub">'+l.length+(l.length===1?" receita":" receitas")+'</p>'+
-  (l.length?'<div class="list">'+l.map(item).join('')+'</div>':(S.quick||q||S.cat||S.tag?'<div class="box">Não encontramos receitas com esse filtro. Experimente outro tempo ou termo de busca.</div>':'<div class="box" data-go="add">Seu caderno ainda está vazio. Toque para criar sua primeira receita.</div>'))}
+  return '<button class="back" data-go="home">'+ic("back",18)+'Início</button><h2>'+esc(q?"Resultados":(S.cat||S.tag||"Receitas"))+'</h2><p class="sub">'+l.length+(l.length===1?" receita":" receitas")+'</p>'+
+  (l.length?'<div class="list">'+l.map(item).join('')+'</div>':(q||S.cat||S.tag?'<div class="box">Não encontramos receitas com esse termo. Experimente outra busca.</div>':'<div class="box" data-go="add">Seu caderno ainda está vazio. Toque para criar sua primeira receita.</div>'))}
 function favs(){return caderno(true)}
 function caderno(forceFav){
   var only=forceFav===true||S.onlyFav===true,l=S.rows.filter(function(r){return !only||r.is_favorite});
@@ -1142,12 +1146,11 @@ async function toggleFav(){
 }
 
 document.addEventListener("click",async function(e){
-  var b=e.target.closest("[data-go],[data-cat],[data-tag],[data-open],[data-act],[data-addtag],[data-idea],[data-favid],[data-pick],[data-lpick],[data-quick]");if(!b)return;
+  var b=e.target.closest("[data-go],[data-cat],[data-tag],[data-open],[data-act],[data-addtag],[data-idea],[data-favid],[data-pick],[data-lpick]");if(!b)return;
   var d=b.dataset;
   if(d.addtag){var i=$("f_tags"),cur=tagsOf(i.value);if(cur.indexOf(d.addtag)<0)cur.push(d.addtag);i.value=cur.join(", ");return}
-  if(b.dataset.quick){quickFilter(b.dataset.quick);return}
   if(d.act==="refreshfresh"){refreshFresh();return}
-  if(b.dataset.fresh!==undefined){var fx=(S.fresh||[])[+b.dataset.fresh];if(fx){var seen=lc("lulu_fresh_seen"),nm=fx.name.toLowerCase();if(seen.indexOf(nm)<0)seen.push(nm);lsave("lulu_fresh_seen",seen.slice(-20));recByName(fx.name)}return}
+  if(b.dataset.fresh!==undefined){var fx=(S.fresh||[])[+b.dataset.fresh];if(fx&&fx.recipe){var seen=lc("lulu_fresh_seen");if(!Array.isArray(seen))seen=[];var nm=fx.name.toLowerCase();if(seen.indexOf(nm)<0)seen.push(nm);lsave("lulu_fresh_seen",seen.slice(-20));pvOpen(fx.recipe,fx.image||null,null,"home","Receita descoberta pela Lulu. Confira os ingredientes e o preparo antes de cozinhar.")}return}
   if(d.act==="sugopen"){openSug(+d.i);return}
   if(d.act==="sugadd"){addSug(+d.i);return}
   if(d.act==="srai"){srAI();return}
